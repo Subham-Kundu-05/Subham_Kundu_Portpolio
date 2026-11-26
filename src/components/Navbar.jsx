@@ -1,0 +1,323 @@
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Container from '@mui/material/Container';
+import useScrollTrigger from '@mui/material/useScrollTrigger';
+import { Menu, X, FileDown, ArrowUpRight } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { navItems } from '../data/social';
+import { personalData } from '../data/personal';
+import { useActiveSection } from '../hooks/useActiveSection';
+import { scrollToElement } from '../utils/helpers';
+
+const sectionList = ['hero', 'about', 'skills', 'experience', 'projects', 'research', 'education', 'contact'];
+
+const Navbar = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeSection = useActiveSection(sectionList, 100);
+  const isHomePage = location.pathname === '/';
+
+  const trigger = useScrollTrigger({
+    disableHysteresis: true,
+    threshold: 20,
+  });
+
+  const handleDrawerToggle = () => {
+    setMobileOpen((prev) => !prev);
+  };
+
+  const handleNavClick = (href) => {
+    const sectionId = href.replace('#', '');
+    if (isHomePage) {
+      scrollToElement(sectionId);
+    } else {
+      navigate(`/#${sectionId}`);
+    }
+    setMobileOpen(false);
+  };
+
+  return (
+    <>
+      <AppBar
+        position="sticky"
+        elevation={0}
+        sx={{
+          top: 0,
+          zIndex: 1100,
+          backgroundColor: (theme) =>
+            trigger
+              ? theme.palette.mode === 'dark'
+                ? 'rgba(8, 10, 15, 0.88)'
+                : 'rgba(255, 255, 255, 0.88)'
+              : 'transparent',
+          backdropFilter: trigger ? 'blur(16px)' : 'none',
+          WebkitBackdropFilter: trigger ? 'blur(16px)' : 'none',
+          borderBottom: '1px solid',
+          borderColor: trigger ? 'divider' : 'transparent',
+          transition: 'all 0.3s ease',
+        }}
+      >
+        <Container maxWidth="lg">
+          <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 72 }, justifyContent: 'space-between' }}>
+            {/* Logo / Personal Brand */}
+            <Box
+              onClick={() => handleNavClick('#hero')}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1.5,
+                cursor: 'pointer',
+                userSelect: 'none',
+              }}
+            >
+              <Box
+                sx={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: '10px',
+                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 4px 14px rgba(59, 130, 246, 0.35)',
+                }}
+              >
+                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#ffffff', letterSpacing: '0.05em' }}>
+                  SK
+                </Typography>
+              </Box>
+              <Box>
+                <Typography
+                  variant="subtitle1"
+                  sx={{
+                    fontWeight: 700,
+                    lineHeight: 1.2,
+                    color: 'text.primary',
+                    fontSize: '1.05rem',
+                  }}
+                >
+                  {personalData.name}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: 'text.secondary',
+                    fontSize: '0.72rem',
+                    letterSpacing: '0.03em',
+                    display: { xs: 'none', sm: 'block' },
+                  }}
+                >
+                  Full-Stack Engineer
+                </Typography>
+              </Box>
+            </Box>
+
+            {/* Desktop Navigation Links */}
+            <Box
+              sx={{
+                display: { xs: 'none', md: 'flex' },
+                alignItems: 'center',
+                gap: 0.5,
+                backgroundColor: (theme) =>
+                  theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.03)',
+                padding: '4px 8px',
+                borderRadius: '12px',
+                border: '1px solid',
+                borderColor: 'divider',
+              }}
+            >
+              {navItems.map((item) => {
+                const sectionId = item.href.replace('#', '');
+                const isActive = isHomePage && activeSection === sectionId;
+
+                return (
+                  <Button
+                    key={item.label}
+                    onClick={() => handleNavClick(item.href)}
+                    size="small"
+                    sx={{
+                      px: 1.6,
+                      py: 0.7,
+                      fontSize: '0.85rem',
+                      fontWeight: isActive ? 600 : 500,
+                      color: isActive ? 'primary.main' : 'text.secondary',
+                      backgroundColor: isActive
+                        ? (theme) =>
+                            theme.palette.mode === 'dark'
+                              ? 'rgba(59, 130, 246, 0.12)'
+                              : 'rgba(37, 99, 235, 0.08)'
+                        : 'transparent',
+                      borderRadius: '8px',
+                      '&:hover': {
+                        color: 'text.primary',
+                        backgroundColor: (theme) =>
+                          theme.palette.mode === 'dark'
+                            ? 'rgba(255, 255, 255, 0.06)'
+                            : 'rgba(0, 0, 0, 0.05)',
+                      },
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                );
+              })}
+            </Box>
+
+            {/* Actions: Theme Toggle + Resume Button + Mobile Hamburger */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
+              <ThemeToggle />
+
+              <Button
+                component="a"
+                href={personalData.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outlined"
+                color="primary"
+                size="small"
+                startIcon={<FileDown size={16} />}
+                sx={{
+                  display: { xs: 'none', sm: 'inline-flex' },
+                  borderRadius: '10px',
+                  fontWeight: 600,
+                  fontSize: '0.85rem',
+                  py: 0.8,
+                  px: 1.8,
+                }}
+              >
+                Resume
+              </Button>
+
+              <IconButton
+                color="inherit"
+                aria-label="Open navigation drawer"
+                edge="end"
+                onClick={handleDrawerToggle}
+                sx={{
+                  display: { md: 'none' },
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  borderRadius: '10px',
+                  p: 1,
+                }}
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </IconButton>
+            </Box>
+          </Toolbar>
+        </Container>
+      </AppBar>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        anchor="right"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+        ModalProps={{ keepMounted: true }}
+        PaperProps={{
+          sx: {
+            width: 280,
+            backgroundColor: 'background.paper',
+            p: 3,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          },
+        }}
+      >
+        <Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box
+                sx={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: '8px',
+                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Typography variant="body2" sx={{ fontWeight: 800, color: '#ffffff' }}>
+                  SK
+                </Typography>
+              </Box>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                {personalData.name}
+              </Typography>
+            </Box>
+            <IconButton onClick={handleDrawerToggle} size="small">
+              <X size={20} />
+            </IconButton>
+          </Box>
+
+          <List sx={{ pt: 1 }}>
+            {navItems.map((item) => {
+              const sectionId = item.href.replace('#', '');
+              const isActive = isHomePage && activeSection === sectionId;
+
+              return (
+                <ListItem key={item.label} disablePadding sx={{ mb: 0.5 }}>
+                  <ListItemButton
+                    onClick={() => handleNavClick(item.href)}
+                    sx={{
+                      borderRadius: '10px',
+                      backgroundColor: isActive
+                        ? (theme) =>
+                            theme.palette.mode === 'dark'
+                              ? 'rgba(59, 130, 246, 0.15)'
+                              : 'rgba(37, 99, 235, 0.1)'
+                        : 'transparent',
+                      color: isActive ? 'primary.main' : 'text.primary',
+                    }}
+                  >
+                    <ListItemText
+                      primary={item.label}
+                      primaryTypographyProps={{
+                        fontWeight: isActive ? 700 : 500,
+                        fontSize: '0.95rem',
+                      }}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              );
+            })}
+          </List>
+        </Box>
+
+        <Box sx={{ pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+          <Button
+            component="a"
+            href={personalData.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="contained"
+            fullWidth
+            startIcon={<FileDown size={18} />}
+            sx={{ mb: 1.5 }}
+          >
+            Download Resume
+          </Button>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', textAlign: 'center' }}>
+            {personalData.role}
+          </Typography>
+        </Box>
+      </Drawer>
+    </>
+  );
+};
+
+export default Navbar;

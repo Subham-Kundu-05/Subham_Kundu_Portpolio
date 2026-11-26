@@ -1,0 +1,28 @@
+/* Mobile & Responsive Utilities */
+@media (max-width: 900px) {
+  .hide-on-tablet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .text-responsive-heading {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+}
+
+.grid-bento {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .grid-bento {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}

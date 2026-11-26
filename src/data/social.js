@@ -1,0 +1,34 @@
+export const socialLinks = [
+  {
+    name: "GitHub",
+    url: "https://github.com/Subham-Kundu",
+    username: "Subham-Kundu",
+    icon: "Github",
+    label: "Explore GitHub Repositories"
+  },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/subham-kundu",
+    username: "subham-kundu",
+    icon: "Linkedin",
+    label: "Connect on LinkedIn"
+  },
+  {
+    name: "Email",
+    url: "mailto:subhamkundu.dev@gmail.com",
+    username: "subhamkundu.dev@gmail.com",
+    icon: "Mail",
+    label: "Send an Email"
+  }
+];
+
+export const navItems = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Research", href: "#research" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" }
+];
