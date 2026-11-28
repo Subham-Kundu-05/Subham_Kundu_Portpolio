@@ -104,13 +104,13 @@ const ResumeModal = ({ open, onClose }) => {
             backgroundImage: 'none',
             border: '1px solid',
             borderColor: 'divider',
-            p: { xs: 1, sm: 2 },
+            p: 0,
             boxShadow: (theme) =>
               theme.palette.mode === 'dark'
                 ? '0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(59, 130, 246, 0.25)'
                 : '0 25px 60px -15px rgba(0, 0, 0, 0.15)',
             maxHeight: '92vh',
-            m: { xs: 1.5, sm: 3 },
+            m: { xs: 1, sm: 3 },
           },
         }}
       >
@@ -120,13 +120,13 @@ const ResumeModal = ({ open, onClose }) => {
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
-            gap: 2,
+            gap: 1.5,
             pb: 1.5,
-            pt: { xs: 1.5, sm: 2 },
-            px: { xs: 1.5, sm: 2.5 },
+            pt: { xs: 2, sm: 2.5 },
+            px: { xs: 2, sm: 3 },
           }}
         >
-          <Box>
+          <Box sx={{ minWidth: 0, flex: 1 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.8 }}>
               <Chip
                 icon={<Sparkles size={14} color="#3b82f6" />}
@@ -149,6 +149,7 @@ const ResumeModal = ({ open, onClose }) => {
                 fontWeight: 800,
                 color: 'text.primary',
                 fontSize: { xs: '1.25rem', sm: '1.55rem' },
+                lineHeight: 1.25,
               }}
             >
               Select Resume Specialization
@@ -169,10 +170,12 @@ const ResumeModal = ({ open, onClose }) => {
             onClick={onClose}
             size="small"
             sx={{
+              flexShrink: 0,
               color: 'text.secondary',
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: '10px',
+              p: 0.8,
               '&:hover': { color: 'text.primary', backgroundColor: 'action.hover' },
             }}
           >
@@ -181,7 +184,7 @@ const ResumeModal = ({ open, onClose }) => {
         </DialogTitle>
 
         {/* Content: 5 Role Options */}
-        <DialogContent sx={{ px: { xs: 1.5, sm: 2.5 }, py: 2 }}>
+        <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 2 } }}>
           <Grid container spacing={2}>
             {roleList.map((role, index) => {
               const IconComponent = ROLE_ICONS[role.id] || FileText;
@@ -319,14 +322,12 @@ const ResumeModal = ({ open, onClose }) => {
                     {/* Action Buttons */}
                     <Box
                       sx={{
-                        pt: 1.5,
+                        pt: 1.8,
                         borderTop: '1px solid',
                         borderColor: 'divider',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 1,
-                        flexWrap: 'wrap',
+                        gap: 1.2,
                       }}
                     >
                       <Button
@@ -336,21 +337,28 @@ const ResumeModal = ({ open, onClose }) => {
                         onClick={() => handleDownload(role.id)}
                         startIcon={
                           isDownloading ? (
-                            <CircularProgress size={14} color="inherit" />
+                            <CircularProgress size={15} color="inherit" />
                           ) : (
                             <Download size={15} />
                           )
                         }
                         sx={{
-                          borderRadius: '8px',
+                          borderRadius: '9px',
                           fontWeight: 700,
-                          fontSize: '0.8rem',
+                          fontSize: { xs: '0.8rem', sm: '0.84rem' },
                           backgroundColor: accentColor,
                           color: '#ffffff',
-                          flex: { xs: '1 1 120px', sm: '1 1 auto' },
+                          py: { xs: 0.9, sm: 0.95 },
+                          px: { xs: 1.5, sm: 2 },
+                          flex: 1,
+                          minWidth: 0,
+                          whiteSpace: 'nowrap',
+                          textTransform: 'none',
+                          boxShadow: 'none',
                           '&:hover': {
                             backgroundColor: accentColor,
-                            filter: 'brightness(0.9)',
+                            filter: 'brightness(0.92)',
+                            boxShadow: `0 4px 14px ${accentColor}40`,
                           },
                         }}
                       >
@@ -370,15 +378,20 @@ const ResumeModal = ({ open, onClose }) => {
                           )
                         }
                         sx={{
-                          borderRadius: '8px',
+                          borderRadius: '9px',
                           fontWeight: 600,
-                          fontSize: '0.78rem',
+                          fontSize: { xs: '0.78rem', sm: '0.82rem' },
                           borderColor: 'divider',
                           color: 'text.secondary',
-                          flex: { xs: '1 1 100px', sm: 'initial' },
+                          py: { xs: 0.85, sm: 0.9 },
+                          px: { xs: 1.4, sm: 1.8 },
+                          flexShrink: 0,
+                          whiteSpace: 'nowrap',
+                          textTransform: 'none',
                           '&:hover': {
                             borderColor: 'text.primary',
                             color: 'text.primary',
+                            backgroundColor: 'action.hover',
                           },
                         }}
                       >
