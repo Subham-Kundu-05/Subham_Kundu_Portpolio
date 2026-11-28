@@ -55,22 +55,26 @@ const Navbar = () => {
   return (
     <>
       <AppBar
-        position="sticky"
+        position="fixed"
         elevation={0}
         sx={{
           top: 0,
+          left: 0,
+          right: 0,
           zIndex: 1100,
           backgroundColor: (theme) =>
             trigger
               ? theme.palette.mode === 'dark'
-                ? 'rgba(8, 10, 15, 0.88)'
-                : 'rgba(255, 255, 255, 0.88)'
-              : 'transparent',
-          backdropFilter: trigger ? 'blur(16px)' : 'none',
-          WebkitBackdropFilter: trigger ? 'blur(16px)' : 'none',
+                ? 'rgba(8, 10, 15, 0.92)'
+                : 'rgba(255, 255, 255, 0.92)'
+              : theme.palette.mode === 'dark'
+                ? 'rgba(8, 10, 15, 0.75)'
+                : 'rgba(255, 255, 255, 0.8)',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
           borderBottom: '1px solid',
-          borderColor: trigger ? 'divider' : 'transparent',
-          transition: 'all 0.3s ease',
+          borderColor: trigger ? 'divider' : 'rgba(128, 128, 128, 0.12)',
+          transition: 'all 0.25s ease',
         }}
       >
         <Container maxWidth="lg">
@@ -233,6 +237,9 @@ const Navbar = () => {
           </Toolbar>
         </Container>
       </AppBar>
+
+      {/* Spacer to maintain document flow under fixed AppBar */}
+      <Toolbar sx={{ minHeight: { xs: '64px !important', md: '72px !important' } }} />
 
       {/* Mobile Drawer */}
       <Drawer
