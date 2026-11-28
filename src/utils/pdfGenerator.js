@@ -3,6 +3,7 @@ import { resumeHeader, educationData, resumeRoles } from '../data/resumes.js';
 
 /**
  * Generates an ATS-compliant, single-page PDF resume matching Subham Kundu's exact format.
+ * Calibrated vertical spacing ensures balanced top-to-bottom layout without empty bottom space.
  * @param {string} roleKey - 'backend' | 'fullstack' | 'frontend' | 'aiml' | 'sde'
  * @returns {jsPDF} The generated jsPDF document instance
  */
@@ -18,18 +19,16 @@ export const generateResumePDF = (roleKey = 'backend') => {
   });
 
   const pageWidth = 210;
-  const pageHeight = 297;
   const leftMargin = 14;
   const rightMargin = 196;
   const contentWidth = rightMargin - leftMargin; // 182mm
   const centerX = pageWidth / 2;
 
-  let y = 11; // Starting top coordinate
+  let y = 12.0; // Starting top coordinate
 
   // Colors
   const black = [0, 0, 0];
   const charcoal = [30, 30, 30];
-  const darkGray = [60, 60, 60];
 
   doc.setTextColor(...black);
 
@@ -37,21 +36,21 @@ export const generateResumePDF = (roleKey = 'backend') => {
   // HEADER
   // ==========================================
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(18);
+  doc.setFontSize(18.5);
   doc.text(resumeHeader.name, centerX, y, { align: 'center' });
-  y += 5.2;
+  y += 5.8;
 
   // Contact line 1: Phone | Email
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.8);
   const contactLine1 = `${resumeHeader.phone} | ${resumeHeader.email}`;
   doc.text(contactLine1, centerX, y, { align: 'center' });
-  y += 4.2;
+  y += 4.4;
 
   // Contact line 2: LinkedIn | GitHub | Location
   const contactLine2 = `${resumeHeader.linkedin}   | ${resumeHeader.github} | ${resumeHeader.location}`;
   doc.text(contactLine2, centerX, y, { align: 'center' });
-  y += 5.5;
+  y += 5.8;
 
   // Helper function to render a section heading with horizontal line
   const renderSectionHeader = (title) => {
@@ -59,19 +58,19 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(10.5);
     doc.setTextColor(...black);
     doc.text(title, leftMargin, y);
-    y += 1.4;
+    y += 1.3;
 
     // Draw thin horizontal separator line
     doc.setDrawColor(0, 0, 0);
     doc.setLineWidth(0.35);
     doc.line(leftMargin, y, rightMargin, y);
-    y += 3.8;
+    y += 4.0;
   };
 
   // Helper function for bullet points
-  const renderBullet = (text, bulletIndent = 3, textIndent = 6, maxWidth = contentWidth - 6) => {
+  const renderBullet = (text, bulletIndent = 3, textIndent = 6.5, maxWidth = contentWidth - 6.5) => {
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.3);
     doc.setTextColor(...charcoal);
 
     // Bullet character
@@ -80,7 +79,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
     // Wrapped bullet text
     const lines = doc.splitTextToSize(text, maxWidth);
     doc.text(lines, leftMargin + textIndent, y);
-    y += lines.length * 3.4 + 0.8;
+    y += lines.length * 3.65 + 1.25;
   };
 
   // ==========================================
@@ -93,7 +92,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
   doc.setTextColor(...charcoal);
   const summaryLines = doc.splitTextToSize(roleData.summary, contentWidth);
   doc.text(summaryLines, leftMargin, y);
-  y += summaryLines.length * 3.4 + 2.5;
+  y += summaryLines.length * 3.65 + 3.6;
 
   // ==========================================
   // 2. TECHNICAL SKILLS
@@ -117,21 +116,21 @@ export const generateResumePDF = (roleKey = 'backend') => {
     const itemsWidth = doc.getTextWidth(skill.items);
     if (itemsWidth <= availableWidthForItems) {
       doc.text(skill.items, leftMargin + prefixWidth, y);
-      y += 3.6;
+      y += 4.0;
     } else {
       // Split items with hanging indent
       const splitLines = doc.splitTextToSize(skill.items, availableWidthForItems);
       doc.text(splitLines[0], leftMargin + prefixWidth, y);
-      y += 3.4;
+      y += 3.65;
       for (let i = 1; i < splitLines.length; i++) {
         doc.text(splitLines[i], leftMargin + 8, y);
-        y += 3.4;
+        y += 3.65;
       }
-      y += 0.4;
+      y += 0.5;
     }
   });
 
-  y += 2.0;
+  y += 3.6;
 
   // ==========================================
   // 3. PROFESSIONAL EXPERIENCE
@@ -149,21 +148,21 @@ export const generateResumePDF = (roleKey = 'backend') => {
   doc.setFontSize(8.3);
   doc.setTextColor(...charcoal);
   doc.text(exp.period, rightMargin, y, { align: 'right' });
-  y += 3.6;
+  y += 4.0;
 
   // Line 2: Role Title
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.6);
   doc.setTextColor(...black);
   doc.text(exp.title, leftMargin, y);
-  y += 3.4;
+  y += 3.6;
 
   // Experience Bullets
   exp.bullets.forEach((bullet) => {
-    renderBullet(bullet, 3, 7, contentWidth - 7);
+    renderBullet(bullet, 3, 6.5, contentWidth - 6.5);
   });
 
-  y += 1.8;
+  y += 3.6;
 
   // ==========================================
   // 4. PROJECT EXPERIENCE
@@ -175,18 +174,18 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(8.8);
     doc.setTextColor(...black);
     doc.text(proj.name, leftMargin, y);
-    y += 3.3;
+    y += 3.7;
 
     proj.bullets.forEach((bullet) => {
-      renderBullet(bullet, 3, 7, contentWidth - 7);
+      renderBullet(bullet, 3, 6.5, contentWidth - 6.5);
     });
 
     if (pIdx < roleData.projects.length - 1) {
-      y += 0.8;
+      y += 2.2;
     }
   });
 
-  y += 1.8;
+  y += 3.6;
 
   // ==========================================
   // 5. EDUCATION
@@ -204,7 +203,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(8.4);
     doc.setTextColor(...black);
     doc.text(edu.score, rightMargin, y, { align: 'right' });
-    y += 3.4;
+    y += 3.6;
 
     // Subtitle / Board / Year
     doc.setFont('helvetica', 'normal');
@@ -220,7 +219,6 @@ export const generateResumePDF = (roleKey = 'backend') => {
   // Verify that the PDF is strictly 1 single page
   const pageCount = doc.internal.getNumberOfPages();
   if (pageCount > 1) {
-    // If anything spilled over to page 2, delete extra pages to guarantee strict 1-page fit
     for (let p = pageCount; p > 1; p--) {
       doc.deletePage(p);
     }
