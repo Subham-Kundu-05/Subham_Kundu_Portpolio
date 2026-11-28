@@ -62,6 +62,7 @@ const Navbar = () => {
           left: 0,
           right: 0,
           zIndex: 1100,
+          color: 'text.primary',
           backgroundColor: (theme) =>
             trigger
               ? theme.palette.mode === 'dark'
@@ -219,19 +220,27 @@ const Navbar = () => {
               </Button>
 
               <IconButton
-                color="inherit"
                 aria-label="Open navigation drawer"
                 edge="end"
                 onClick={handleDrawerToggle}
                 sx={{
                   display: { md: 'none' },
+                  color: 'text.primary',
                   border: '1px solid',
                   borderColor: 'divider',
                   borderRadius: '10px',
-                  p: 1,
+                  padding: '8px',
+                  backgroundColor: (theme) =>
+                    theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)',
+                  transition: 'all 0.2s ease',
+                  '&:hover': {
+                    backgroundColor: (theme) =>
+                      theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+                    borderColor: 'primary.main',
+                  },
                 }}
               >
-                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+                {mobileOpen ? <X size={20} color="currentColor" /> : <Menu size={20} color="currentColor" />}
               </IconButton>
             </Box>
           </Toolbar>

@@ -36,8 +36,8 @@ export const researchData = {
     {
       title: "EEG Signal Classification & Mental State Analysis Pipeline",
       status: "Academic Research & Experimental Engineering Pipeline",
-      year: "2024",
-      conference: "MAKAUT CSE Department Research Project"
+      year: "2025",
+      conference: "Techno India University, West Bengal"
     }
   ]
 };

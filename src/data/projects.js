@@ -223,7 +223,7 @@ export const projectsData = [
     category: "AI & Biomedical Signal Processing",
     featured: true,
     role: "Researcher & Algorithm Engineer",
-    organization: "MAKAUT CSE Department / Academic Research",
+    organization: "Techno India University, West Bengal",
     status: "Validated Experimental Pipeline",
     summary: "A scientifically rigorous computational pipeline built with MNE-Python, TensorFlow/Keras, and Scikit-learn. Evaluates Filter Bank Common Spatial Patterns (FB-CSP), Grey Wolf Optimizer (GWO) tuned Support Vector Machines, and compact EEGNet architectures on benchmark BCI Competition IV datasets.",
     problemStatement: "Multi-channel raw EEG signals suffer from high non-stationarity, extremely low signal-to-noise ratios (microvolt level), and significant inter-subject variability, which frequently causes classical machine learning models to overfit or fail across acquisition sessions.",
