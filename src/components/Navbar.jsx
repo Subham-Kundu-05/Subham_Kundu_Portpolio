@@ -87,6 +87,13 @@ const Navbar = () => {
               <Avatar
                 src={profileImage}
                 alt={personalData.name}
+                imgProps={{
+                  style: {
+                    objectPosition: personalData.avatarSettings?.objectPosition || 'center top',
+                    transform: `scale(${personalData.avatarSettings?.zoom || 1})`,
+                    transformOrigin: personalData.avatarSettings?.objectPosition || 'center top',
+                  },
+                }}
                 sx={{
                   width: 40,
                   height: 40,
@@ -94,6 +101,7 @@ const Navbar = () => {
                   border: '2px solid',
                   borderColor: 'primary.main',
                   boxShadow: '0 4px 14px rgba(59, 130, 246, 0.35)',
+                  overflow: 'hidden',
                 }}
               >
                 SK
@@ -243,12 +251,20 @@ const Navbar = () => {
               <Avatar
                 src={profileImage}
                 alt={personalData.name}
+                imgProps={{
+                  style: {
+                    objectPosition: personalData.avatarSettings?.objectPosition || 'center top',
+                    transform: `scale(${personalData.avatarSettings?.zoom || 1})`,
+                    transformOrigin: personalData.avatarSettings?.objectPosition || 'center top',
+                  },
+                }}
                 sx={{
                   width: 34,
                   height: 34,
                   borderRadius: '8px',
                   border: '2px solid',
                   borderColor: 'primary.main',
+                  overflow: 'hidden',
                 }}
               >
                 SK
