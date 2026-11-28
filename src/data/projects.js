@@ -248,7 +248,7 @@ export const projectsData = [
       "Acquired hands-on experience in meta-heuristic optimization techniques applied to machine learning.",
       "Strengthened scientific rigor in evaluating machine learning models against benchmark literature."
     ],
-    github: "https://github.com/Subham-Kundu", // Configurable
+    github: "https://github.com/Subham-Kundu-05/eeg-mental-health-detection",
     liveDemo: null,
     screenshots: [
       {
@@ -309,7 +309,7 @@ export const projectsData = [
     role: "Frontend & Backend Developer",
     summary: "Developed a responsive web platform facilitating course notes distribution, mock tests, and performance tracking for engineering and competitive students.",
     technologies: ["React.js", "JavaScript", "HTML5", "CSS3", "REST APIs"],
-    github: null
+    github: "https://github.com/Subham-Kundu-05/edupre1"
   },
   {
     id: "weather-application",
@@ -321,7 +321,7 @@ export const projectsData = [
     role: "Frontend Developer",
     summary: "Built a weather dashboard fetching real-time telemetry from public weather APIs, presenting animated weather states, UV index, humidity, and hourly trends.",
     technologies: ["React.js", "REST APIs", "CSS Modules", "JavaScript"],
-    github: null
+    github: "https://github.com/Subham-Kundu-05/weather-web"
   },
   {
     id: "recipe-book",

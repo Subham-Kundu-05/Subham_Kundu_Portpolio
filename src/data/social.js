@@ -1,15 +1,15 @@
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com/Subham-Kundu",
-    username: "Subham-Kundu",
+    url: "https://github.com/Subham-Kundu-05",
+    username: "Subham-Kundu-05",
     icon: "Github",
     label: "Explore GitHub Repositories"
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/subham-kundu",
-    username: "subham-kundu",
+    url: "https://www.linkedin.com/in/subham-kundu-050802sk",
+    username: "subham-kundu-050802sk",
     icon: "Linkedin",
     label: "Connect on LinkedIn"
   },

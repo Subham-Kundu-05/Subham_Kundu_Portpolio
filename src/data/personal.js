@@ -11,9 +11,9 @@ export const personalData = {
   ],
   location: "Kolkata, West Bengal, India",
   email: "subhamkundu.dev@gmail.com",
-  github: "https://github.com/Subham-Kundu",
-  githubUsername: "Subham-Kundu",
-  linkedin: "https://www.linkedin.com/in/subham-kundu",
+  github: "https://github.com/Subham-Kundu-05",
+  githubUsername: "Subham-Kundu-05",
+  linkedin: "https://www.linkedin.com/in/subham-kundu-050802sk",
   resumePath: "/resume.pdf",
   availableForHire: true,
   focusAreas: [
