@@ -21,22 +21,18 @@ import {
   Database,
   Layers,
   Cpu,
-  Share2,
-  Copy,
-  Check,
   Expand
 } from 'lucide-react';
 import Seo from '../components/Seo';
 import Lightbox from '../components/Lightbox';
+import ShareMenu from '../components/ShareMenu';
 import { projectsData } from '../data/projects';
-import { copyToClipboard } from '../utils/helpers';
 
 const ProjectDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
 
   // Find project by id
   const projectIndex = projectsData.findIndex((p) => p.id === id);
@@ -66,14 +62,6 @@ const ProjectDetails = () => {
     currentFeaturedIndex >= 0 && currentFeaturedIndex < featuredProjects.length - 1
       ? featuredProjects[currentFeaturedIndex + 1]
       : null;
-
-  const handleShare = async () => {
-    const success = await copyToClipboard(window.location.href);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    }
-  };
 
   const openLightboxAt = (index) => {
     setActiveImageIndex(index);
@@ -109,15 +97,13 @@ const ProjectDetails = () => {
               Back to Projects
             </Button>
 
-            <Button
+            <ShareMenu
+              title={`${project.title} Case Study`}
+              text={project.subtitle || project.summary}
+              buttonText="Share Case Study"
               variant="outlined"
               size="small"
-              onClick={handleShare}
-              startIcon={copied ? <Check size={16} color="#10b981" /> : <Share2 size={16} />}
-              sx={{ borderRadius: '10px', fontSize: '0.82rem' }}
-            >
-              {copied ? 'Link Copied!' : 'Share Case Study'}
-            </Button>
+            />
           </Box>
 
           {/* Header Banner */}
