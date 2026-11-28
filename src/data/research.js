@@ -1,41 +1,43 @@
 export const researchData = {
-  title: "Electroencephalography (EEG) Motor Imagery Classification for Brain-Computer Interfaces",
-  field: "Biomedical Signal Processing & Machine Learning",
-  objective: "To investigate high-accuracy, computationally efficient feature extraction and classification methodologies for BCI motor imagery tasks, assisting assistive neuro-technologies.",
+  title: "EEG Signal Classification & Mental State Analysis Pipeline",
+  subtitle: "EEG-Based Cognitive State & Motor Imagery Classification System",
+  field: "AI / Machine Learning & Biomedical Signal Processing",
+  objective: "To design a scientifically rigorous, leak-free machine learning and deep learning pipeline that preprocesses multi-channel EEG brainwave signals, extracts discriminative spatio-temporal patterns, and classifies neurological and cognitive states with high accuracy for assistive brain-computer interfaces and mental state monitoring.",
   dataset: {
     name: "BCI Competition IV Dataset 2a & 2b",
-    description: "Multi-channel EEG recordings capturing motor imagery tasks (left hand, right hand, feet, tongue) across multiple subjects and recording sessions.",
-    channels: "22 Ag/AgCl electrodes at 250 Hz sampling rate with bandpass filtered artifact reduction."
+    description: "Multi-channel binary biomedical signal recordings (.gdf - General Data Format) capturing motor imagery tasks across multiple human subjects and recording sessions.",
+    channels: "22 Ag/AgCl electrodes configured under the International standard 10–20 electrode montage system, sampled at 250 Hz."
   },
   methodology: [
     {
-      step: "Signal Preprocessing & Filtering",
-      detail: "Butterworth bandpass filtering applied to extract Mu (8-12 Hz) and Beta (16-24 Hz) rhythms where sensorimotor desynchronization (ERD/ERS) manifests."
+      step: "Signal Preprocessing & Artifact Removal",
+      detail: "Applied average re-referencing, standard 10–20 electrode montage mapping, 8–30 Hz Butterworth bandpass filtering (isolating Mu and Beta sensorimotor rhythms), and FastICA (Independent Component Analysis) for ocular and muscular artifact rejection."
     },
     {
-      step: "Spatial Covariance Optimization (CSP)",
-      detail: "Common Spatial Pattern algorithm applied to project multi-channel time-series into a low-dimensional subspace maximizing discriminative variance between imagery states."
+      step: "Filter Bank Common Spatial Patterns (FB-CSP)",
+      detail: "Formulated CSP spatial filters across discrete sub-bands (8–12 Hz, 12–16 Hz, 16–20 Hz, 20–30 Hz) combined with Multitaper Power Spectral Density (PSD) to maximize class-discriminative spatial covariance between imagery states."
     },
     {
-      step: "Meta-Heuristic Optimization (Grey Wolf Optimizer)",
-      detail: "GWO applied to systematically search the continuous hyperparameter space (Regularization parameter C and Gamma) of Support Vector Machines (SVM), avoiding local minima."
+      step: "Metaheuristic Hyperparameter Optimization (GWO)",
+      detail: "Implemented Grey Wolf Optimizer (GWO) to explore the continuous parameter space of Support Vector Machines (SVM with RBF Kernel), finding optimal penalty C and gamma values while avoiding local minima traps."
     },
     {
       step: "Deep Learning Benchmarking (EEGNet)",
-      detail: "Evaluation against EEGNet, a compact Convolutional Neural Network tailored for brain-computer interfaces incorporating spatial depthwise convolutions."
+      detail: "Constructed a parameter-efficient EEGNet convolutional neural network utilizing 2D temporal convolution followed by depthwise and separable convolutions for end-to-end spatio-temporal feature learning."
     }
   ],
   keyFindings: [
-    "Spatial filtering using CSP significantly enhances signal discriminability over raw temporal or spectral features.",
-    "Meta-heuristic tuning (GWO) of SVM hyperparameters yields faster convergence and improved generalization compared to standard grid search.",
-    "Compact CNN architectures like EEGNet demonstrate competitive accuracy with reduced manual feature engineering while remaining computationally viable for near real-time BCI."
+    "Filter Bank CSP (FB-CSP) spatial filtering significantly enhances feature separability compared to raw temporal or single-band spectral features.",
+    "Metaheuristic GWO optimization of SVM hyperplanes yields faster convergence and higher validation accuracy compared to exhaustive grid searches.",
+    "EEGNet depthwise separable convolutions drastically reduce trainable parameter counts, preventing overfitting on small trial counts while maintaining high cross-session generalization.",
+    "Integrated strict leak-free Stratified K-Fold cross-validation routines to ensure robust, reproducible scientific evaluation."
   ],
   publications: [
     {
-      title: "Comparative Study of Machine Learning Approaches in EEG Motor Imagery Classification",
-      status: "Research Documentation & Experimental Analysis",
+      title: "EEG Signal Classification & Mental State Analysis Pipeline",
+      status: "Academic Research & Experimental Engineering Pipeline",
       year: "2024",
-      conference: "Academic Project & Technical Report"
+      conference: "MAKAUT CSE Department Research Project"
     }
   ]
 };

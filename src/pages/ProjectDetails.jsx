@@ -223,8 +223,8 @@ const ProjectDetails = () => {
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     SOURCE & ACCESS
                   </Typography>
-                  <Box sx={{ display: 'flex', gap: 1 }}>
-                    {project.github ? (
+                  <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+                    {project.github && (
                       <Button
                         component="a"
                         href={project.github}
@@ -236,7 +236,22 @@ const ProjectDetails = () => {
                       >
                         GitHub Repo
                       </Button>
-                    ) : (
+                    )}
+                    {project.liveDemo && (
+                      <Button
+                        component="a"
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="contained"
+                        size="small"
+                        endIcon={<ExternalLink size={13} />}
+                        sx={{ fontSize: '0.78rem', py: 0.4, px: 1.2, borderRadius: '6px' }}
+                      >
+                        Live Demo
+                      </Button>
+                    )}
+                    {!project.github && !project.liveDemo && (
                       <Typography variant="caption" sx={{ color: 'text.secondary', fontStyle: 'italic', pt: 0.5 }}>
                         Proprietary / Enterprise
                       </Typography>

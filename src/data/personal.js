@@ -1,13 +1,13 @@
 export const personalData = {
   name: "Subham Kundu",
-  role: "Full-Stack Software Engineer",
-  specialization: "AI Product Development | Full-Stack Engineering | Backend Architecture | Scalable Web Applications",
-  tagline: "Building scalable, intelligent software systems from backend architecture to seamless user experiences.",
-  introduction: "I build practical, scalable software products by combining full-stack engineering, backend architecture, modern frontend development, and AI-driven solutions. I enjoy transforming complex requirements into functional, user-focused applications.",
+  role: "Full-Stack Software Engineer & AI Product Developer",
+  specialization: "AI Product Development | Full-Stack Engineering | Backend Architecture | Distributed Systems",
+  tagline: "Building resilient enterprise healthcare platforms, high-throughput backend microservices, and clinically safe AI systems.",
+  introduction: "I build practical, scalable software products by combining full-stack engineering, robust backend architecture, and AI-driven solutions. Currently engineering enterprise healthcare platforms, automated clinical schedulers, and role-aware conversational AI systems at CureALife.",
   extendedBio: [
-    "I am a Full-Stack Software Engineer with hands-on experience in architecting robust backends, developing interactive frontend systems, and deploying AI-augmented product workflows. My focus is delivering production-ready, performant software with solid architectural foundations.",
-    "At CureALife Healthtech, I contributed to healthcare technology applications and led the end-to-end development of CareBridge, a comprehensive Medical Tourism platform connecting patients, clinicians, and hospital coordinators with role-based workflows and data privacy.",
-    "As an independent builder, I engineered Mealno, an end-to-end food delivery platform featuring real-time ordering architectures and PostgreSQL schema design. Additionally, my academic research explores EEG signal processing using Machine Learning and Deep Learning (CSP, SVM, GWO, EEGNet)."
+    "I am a Full-Stack Software Engineer with specialized experience in architecting high-performance asynchronous backends (FastAPI, PostgreSQL, Redis), building modern multi-portal frontends (React 18/19, Material UI, Vite monorepos), and engineering production-grade AI product workflows.",
+    "At CureALife (CureALyF / CareBridge Healthcare System), which I joined in August 2025, I lead the development of mission-critical healthcare infrastructure—ranging from 'Mili' (a graph-based conversational AI triage engine) and timezone-aware medication/vaccination background schedulers (APScheduler, Expo Push, SendGrid) to 20+ standardized clinical decision-support trackers (PHQ-9, GAD-7, ASCVD, ECOG) and secure Google OAuth SSO account linking.",
+    "As an independent founder and engineer, I architected Mealno, a hyperlocal cloud kitchen and food delivery platform (live at mealno.in) featuring Haversine geospatial order batching, multi-tenant RBAC, and serverless PostgreSQL/Redis. My academic research focuses on biomedical signal processing, developing leak-free EEG classification pipelines using MNE-Python, Filter Bank CSP, GWO-tuned SVMs, and EEGNet."
   ],
   location: "Kolkata, West Bengal, India",
   email: "subhamkundu.dev@gmail.com",
@@ -18,29 +18,29 @@ export const personalData = {
   availableForHire: true,
   focusAreas: [
     {
-      title: "Full-Stack Engineering",
-      description: "Developing scalable React frontends coupled with high-throughput Python (FastAPI/REST) backends and PostgreSQL databases.",
-      icon: "Layers"
+      title: "Enterprise Healthcare & Telemedicine",
+      description: "Engineering multi-portal clinical platforms (CureALife / CareBridge), HIPAA/GDPR data protection, and 20+ interactive diagnostic scorecards.",
+      icon: "ShieldCheck"
     },
     {
-      title: "AI & ML Product Integration",
-      description: "Designing conversational AI agents, LLM integrations, and signal classification pipelines with rigorous evaluation.",
-      icon: "Cpu"
+      title: "Conversational AI & Clinical Triage",
+      description: "Designing deterministic Graph/FSM AI engines ('Mili') for safe patient triage, symptom evaluation, and automated ticket escalation.",
+      icon: "Bot"
     },
     {
-      title: "Backend Architecture",
-      description: "Designing RESTful APIs, relational database schemas, role-based access control (RBAC), and transactional integrity.",
+      title: "Backend Microservices & Async APIs",
+      description: "Architecting high-throughput FastAPI REST services, SQLAlchemy 2.0 ORM, Pydantic v2 schemas, and connection-pooled asyncpg.",
       icon: "Server"
     },
     {
-      title: "Database Design & Optimization",
-      description: "Architecting normalized relational schemas, index strategies, and complex query workflows in PostgreSQL.",
-      icon: "Database"
+      title: "Distributed Schedulers & Real-Time Push",
+      description: "Timezone-aware APScheduler background jobs, Expo mobile push with interactive categories, and transactional SendGrid dispatchers.",
+      icon: "Zap"
     },
     {
-      title: "Product Ownership & Leadership",
-      description: "Driving features from requirements discovery through technical specifications, team coordination, and deployment.",
-      icon: "Compass"
+      title: "Full-Stack Frontends & Monorepos",
+      description: "Building responsive React 18/19 applications, shared UI design systems (@curealyf/shared-ui), and cross-platform React Native/Expo apps.",
+      icon: "Layers"
     }
   ]
 };

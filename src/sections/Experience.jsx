@@ -143,22 +143,42 @@ const Experience = () => {
                           theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)',
                         border: '1px solid',
                         borderColor: 'divider',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: 2,
                         height: '100%',
                       }}
                     >
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, color: 'primary.main' }}>
-                        Highlighted Delivery: CareBridge
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.65 }}>
-                        Led the end-to-end engineering of CareBridge, designing role-based patient-doctor workflows, pricing quotation generators, and notification triggers.
-                      </Typography>
+                      <Box>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: 'primary.main' }}>
+                          Core Deliverables & Ecosystem
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.65, fontSize: '0.86rem' }}>
+                          • <strong>CareBridge</strong>: Cross-border medical tourism platform with HIPAA/GDPR envelope encryption.<br />
+                          • <strong>Mili Chatbot</strong>: Graph/FSM conversational triage engine in FastAPI & asyncpg.<br />
+                          • <strong>Clinical Trackers</strong>: 20+ interactive diagnostic tools (PHQ-9, GAD-7, ASCVD, ECOG).<br />
+                          • <strong>Schedulers</strong>: APScheduler dosage checks & Expo high-priority push alerts.
+                        </Typography>
+                      </Box>
+
+                      {exp.technicalChallenge && (
+                        <Box sx={{ p: 1.8, borderRadius: '10px', backgroundColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: '1px solid', borderColor: 'divider' }}>
+                          <Typography variant="caption" sx={{ color: '#f59e0b', fontWeight: 700, display: 'block', mb: 0.5 }}>
+                            Technical Highlight: Idempotent Schedulers
+                          </Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.5 }}>
+                            Normalized timezone interval synchronization in APScheduler ensuring zero duplicate push storms and instant dose-status cancellation.
+                          </Typography>
+                        </Box>
+                      )}
 
                       <Button
                         variant="outlined"
                         size="small"
                         onClick={() => navigate('/projects/carebridge')}
                         endIcon={<ArrowRight size={15} />}
-                        sx={{ borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600 }}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, mt: 1 }}
                       >
                         Explore CareBridge Case Study
                       </Button>

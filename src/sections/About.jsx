@@ -137,28 +137,28 @@ const About = () => {
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <Box>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 0.5 }}>
-                      Healthcare Technology (Healthtech)
+                      Enterprise Healthcare Ecosystems (CureALife)
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Deep exposure to medical tourism ecosystems, multi-role clinical portals, patient quotation lifecycles, and HIPAA-sensitive workflow design.
+                      End-to-end clinical telemedicine portals, automated medication/vaccination interval schedulers (APScheduler), 20+ diagnostic scorecards, and HIPAA/GDPR envelope encryption.
                     </Typography>
                   </Box>
 
                   <Box>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'secondary.main', mb: 0.5 }}>
-                      End-to-End Product Engineering
+                      Hyperlocal Logistics & Product Ownership (Mealno)
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      From gathering domain requirements and architecting database schemas to deploying intuitive React interfaces and tuning REST APIs.
+                      Architected 5 role-based React 19 portals, geospatial Haversine order clustering, multi-tenant RBAC, and serverless PostgreSQL/Redis infrastructure.
                     </Typography>
                   </Box>
 
                   <Box>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#10b981', mb: 0.5 }}>
-                      AI & Algorithmic Rigor
+                      Conversational AI & Biomedical ML (Mili & EEG)
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Hands-on research experience analyzing multi-channel EEG signals using spatial filters (CSP), meta-heuristics (GWO), and neural models (EEGNet).
+                      Graph/FSM zero-hallucination patient triage engine with AIMD roadmap, paired with scientific EEG signal classification using Filter Bank CSP and EEGNet.
                     </Typography>
                   </Box>
                 </Box>

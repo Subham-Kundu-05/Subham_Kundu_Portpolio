@@ -2,337 +2,393 @@ export const projectsData = [
   {
     id: "carebridge",
     title: "CareBridge",
-    subtitle: "Medical Tourism Application & Healthcare Coordination Platform",
-    tagline: "End-to-end healthcare platform connecting international patients with hospital networks, clinicians, and medical package coordinators.",
-    category: "Full-Stack & Healthcare Tech",
+    subtitle: "Cross-Border Medical Tourism & Healthcare Coordination Platform",
+    tagline: "A HIPAA/GDPR-compliant healthcare platform connecting international patients with accredited hospitals and clinicians to coordinate medical travel, treatment packages, multi-currency escrow payments, and teleconsultations.",
+    category: "Enterprise Healthcare Platform",
     featured: true,
-    role: "Full-Stack Developer / Team Lead",
-    organization: "CureALife Healthtech Private Limited",
-    status: "Implemented & Active",
-    summary: "A comprehensive medical tourism platform engineered to digitize healthcare workflows, streamline cross-border treatment inquiries, and coordinate multi-stakeholder interactions between patients, medical facilitators, and hospital clinicians.",
-    problemStatement: "Navigating international medical care is often fragmented and opaque. Patients struggle to obtain transparent package pricing, submit diagnostic records securely, and coordinate with specialized doctors across timezones. Coordinators lack unified dashboards to manage quotes, hospital bookings, and clinician assignments.",
-    proposedSolution: "CareBridge was developed as a unified portal offering role-based experiences for Patients, Hospital Coordinators, and Clinicians. The application provides end-to-end inquiry workflows, custom medical package generation, secure document uploads, and automated notification loops.",
+    role: "Full-Stack Software Engineer / Team Lead",
+    organization: "CureALife (CureALyF Healthcare System)",
+    status: "Active Production Architecture",
+    summary: "CareBridge is a comprehensive telemedicine and cross-border medical facilitation platform engineered to streamline international patient care, treatment quotation assembly, clinical record evaluation, and cross-timezone teleconsultations.",
+    problemStatement: "Navigating international medical treatments is plagued by opaque pricing, fragmented medical documentation, strict cross-border regulatory hurdles (HIPAA, GDPR, DPDP), and the difficulty of conducting teleconsultations across disparate timezones with multi-currency payment settlement.",
+    proposedSolution: "Architected an asynchronous FastAPI backend paired with a dual-variant React Native / Expo mobile application (APP_VARIANT=patient & APP_VARIANT=staff) from a unified codebase. The platform delivers zero-trust Protected Health Information (PHI) encryption, multi-currency escrow handling via Stripe & Razorpay, and WebRTC video teleconsultation.",
     myRoleAndContributions: [
-      "Led the end-to-end technical design and implementation across the React frontend and Python/FastAPI backend.",
-      "Designed the relational PostgreSQL schema covering users, medical inquiries, hospital departments, treatment packages, and audit trails.",
-      "Implemented strict Role-Based Access Control (RBAC) ensuring patients only access their records while hospital staff manage assigned cases.",
-      "Integrated secure notification and messaging systems for quotation milestones and booking confirmations.",
-      "Created an intuitive clinical dashboard enabling doctors to review patient history and recommend customized treatment paths.",
-      "Integrated conversational AI intake flows to assist users in categorizing their medical specialty needs."
+      "Architected an asynchronous, high-throughput backend in FastAPI alongside a dual-variant React Native / Expo mobile app (APP_VARIANT=patient & APP_VARIANT=staff), enabling distinct role-based experiences for international patients, hospital admins, clinicians, and coordinators from a single codebase.",
+      "Engineered a zero-trust, HIPAA/GDPR/DPDP-compliant data security layer featuring application-layer Field-Level Encryption (AES-256-GCM via AWS KMS envelope encryption) for all Protected Health Information (PHI) across an 8-schema PostgreSQL database, combined with asymmetric RS256 JWT auth and Redis-backed session/JTI revocation.",
+      "Integrated cross-border payment gateways (Stripe & Razorpay) with webhook-driven transaction verification, automated programmatic PDF generation for medical visa invitation letters and invoices via ReportLab, and WebRTC video teleconsultation with cross-timezone slot scheduling.",
+      "Formulated normalized relational schemas across 8 dedicated PostgreSQL schemas (core, clinical, travel, ops, finance, compliance, hospital) with automated migration pipelines via Alembic.",
+      "Built resilient background tasks using Celery and Redis to handle asynchronous document sanitization, virus scans, and DICOM medical imaging uploads to AWS S3."
     ],
-    technologies: ["React.js", "Python", "FastAPI", "PostgreSQL", "Material UI", "REST APIs", "JWT", "Emotion"],
+    technologies: [
+      "Python 3.11+",
+      "FastAPI (Async)",
+      "TypeScript",
+      "React Native (0.81)",
+      "Expo (SDK 54)",
+      "PostgreSQL (8 Schemas)",
+      "SQLAlchemy 2.0 (asyncpg)",
+      "Pydantic v2",
+      "AWS KMS (AES-256-GCM)",
+      "AWS S3",
+      "Redis",
+      "Stripe & Razorpay",
+      "ReportLab",
+      "WebRTC / Twilio"
+    ],
     features: [
       {
-        title: "Role-Based Workflows",
-        description: "Distinct, secured dashboards tailored for Patients, Care Coordinators, and Medical Clinicians."
+        title: "Dual-Variant Mobile Architecture",
+        description: "Single codebase compiling into distinct Patient and Staff mobile APKs via APP_VARIANT environment injection and customized Gradle pickFirst rules."
       },
       {
-        title: "Medical Package Engine",
-        description: "Configurable package builder allowing hospital coordinators to assemble itemized quotes including surgery, stay, and post-op care."
+        title: "Zero-Trust Envelope Encryption",
+        description: "Application-layer Field-Level Encryption (AES-256-GCM) with AWS KMS envelope encryption for all sensitive PHI data."
       },
       {
-        title: "Clinician Portal",
-        description: "Enables consulting physicians to review diagnostic records, recommend care pathways, and sign off on travel feasibility."
+        title: "Blind-Indexed Database Search",
+        description: "Deterministic HMAC-SHA-256 lookup hashes with isolated pepper keys allowing exact-match queries and unique constraints without decrypting plaintext."
       },
       {
-        title: "Inquiry & Quotation Lifecycle",
-        description: "Transparent status tracking from initial inquiry to cost estimation, visa assistance, and appointment confirmation."
+        title: "Cross-Border Payment & Invoicing",
+        description: "Multi-currency escrow settlement integrating Stripe and Razorpay webhooks, paired with programmatic ReportLab PDF generation for medical visas."
       },
       {
-        title: "Automated Notifications",
-        description: "Timely alerts for quotation approvals, message updates, and schedule changes."
-      },
-      {
-        title: "Security & Privacy",
-        description: "Sanitized data handling, encrypted token exchange, and protected patient record storage."
+        title: "Cross-Timezone Teleconsultation",
+        description: "WebRTC peer-to-peer video rooms paired with timezone-normalized appointment scheduling and Twilio SMS/OTP verification."
       }
     ],
     architecture: {
-      client: "Single Page Application built with React.js, React Router, and Material UI with responsive layout abstractions.",
-      server: "Asynchronous Python backend powered by FastAPI, leveraging dependency injection for auth validation and business services.",
-      database: "PostgreSQL relational database with normalized schema, foreign key constraints, and transactional consistency.",
-      security: "JWT-based stateless authentication with role claims, CORS protection, and input validation via Pydantic."
+      client: "Dual-variant React Native mobile client (Expo SDK 54, React Navigation v7, Redux Toolkit, Zustand) and React web dashboards.",
+      server: "High-throughput asynchronous FastAPI microservices with SQLAlchemy 2.0 asyncpg connection pooling and Pydantic v2 validation.",
+      database: "PostgreSQL with multi-schema isolation (core, clinical, travel, ops, finance, compliance, hospital) and Redis caching.",
+      security: "AES-256-GCM Field-Level Encryption via AWS KMS, asymmetric RS256 JWTs, and Redis JTI revocation blacklisting."
     },
     architectureFlow: [
-      "User / Patient interacts via React UI (CareBridge Web Client)",
-      "Requests routed to FastAPI REST Gateway with JWT Bearer Token validation",
-      "RBAC middleware checks permission against role (Patient / Coordinator / Clinician)",
-      "Service layer executes business rules (Quotes, Packages, Inquiries)",
-      "PostgreSQL persists encrypted records and transactional updates",
-      "Notification dispatcher pushes status updates to stakeholders"
+      "Patient/Staff request received via React Native client with RS256 Bearer JWT",
+      "FastAPI validates JWT claims against Redis JTI blocklist for real-time revocation checks",
+      "Field-Level Encryption module decrypts PHI payloads using AWS KMS envelope data keys",
+      "Service layer coordinates clinical quotation, appointment booking, or visa workflows",
+      "PostgreSQL persists encrypted records while updating HMAC-SHA-256 blind indexes",
+      "Webhooks notify Stripe/Razorpay and push real-time alerts via Expo / SendGrid"
     ],
     challenges: [
       {
-        challenge: "Handling complex, multi-stage healthcare quotation lifecycles with differing stakeholder permissions.",
-        solution: "Modeled a state-machine workflow in FastAPI and PostgreSQL, ensuring state transitions only execute when authorized by appropriate role gates."
+        challenge: "Maintaining Database Searchability & Unique Constraints over AES-256-GCM Encrypted PHI.",
+        solution: "Engineered a blind-indexing architecture separating data confidentiality from searchability. While raw data was encrypted as binary payloads (nonce + ciphertext + auth tag), a deterministic cryptographic lookup hash (HMAC-SHA-256 using an isolated pepper key) was computed for queryable fields (e.g., email_hash). This allowed exact-match queries and unique constraints at the database level with zero performance overhead, without ever decrypting or exposing sensitive plaintext data in the database engine."
       },
       {
-        challenge: "Maintaining high responsiveness when loading detailed clinical package lists and doctor profiles.",
-        solution: "Optimized database joins, implemented indexed foreign keys, and structured lightweight response payloads on the frontend."
+        challenge: "Cross-Platform Multi-Variant Native Build Collisions & C++ Library Duplication.",
+        solution: "Implemented custom Expo prebuild automation utilizing environment injection (APP_VARIANT) and tailored Android Gradle packaging options (pickFirst rules across x86, arm64 architectures), achieving 65%+ code reuse with isolated APK release builds."
       }
     ],
     learnings: [
-      "Gained deep expertise in designing domain-driven architectures for sensitive healthcare workflows.",
-      "Mastered multi-tenant and role-based data isolation practices in relational databases.",
-      "Strengthened leadership skills by guiding team technical decisions and setting API contract standards."
+      "Mastered defense-in-depth security architectures for HIPAA/GDPR regulated clinical systems.",
+      "Gained deep expertise in cryptographic blind indexing and AWS KMS envelope key rotations.",
+      "Refined monorepo cross-platform development using React Native and Expo."
     ],
-    github: null, // Private company repository
-    liveDemo: null, // Internal enterprise healthcare application
+    github: null, // Enterprise proprietary
+    liveDemo: null,
     screenshots: [
       {
-        title: "CareBridge Dashboard Overview",
-        caption: "Role-tailored coordinator dashboard displaying active medical inquiries and package workflows.",
-        placeholderText: "CareBridge Portal Interface"
+        title: "CareBridge Multi-Portal Architecture",
+        caption: "Cross-border healthcare coordination connecting international patients, clinicians, and hospital coordinators.",
+        placeholderText: "CareBridge Telemedicine Architecture"
       },
       {
-        title: "Medical Package Quotation Builder",
-        caption: "Interactive quotation module for customizing treatment options, estimates, and hospital stays.",
-        placeholderText: "Package Quotation System"
+        title: "Blind-Indexed PHI Security Flow",
+        caption: "Field-level AES-256-GCM encryption with HMAC-SHA-256 blind indexes for zero-leakage searchability.",
+        placeholderText: "HIPAA Zero-Trust Cryptography Engine"
       },
       {
-        title: "Clinician Review & Records",
-        caption: "Secure clinical records review view for consulting physicians.",
-        placeholderText: "Clinician Case Management"
+        title: "Dual-Variant Mobile Interface",
+        caption: "Patient and Clinical Staff mobile applications built on Expo SDK 54 and React Navigation v7.",
+        placeholderText: "CareBridge Cross-Platform Mobile Suite"
       }
     ]
   },
   {
     id: "mealno",
     title: "Mealno",
-    subtitle: "Independent Food Delivery & Restaurant Platform",
-    tagline: "A scalable, independently developed platform supporting restaurant onboarding, menu logistics, customer ordering, and status notifications.",
-    category: "Full-Stack & E-Commerce",
+    subtitle: "Hyperlocal Cloud Kitchen & Food Delivery Platform",
+    tagline: "A scalable multi-tenant food delivery and cloud kitchen management platform connecting customers, kitchen vendors, zonal administrators, and delivery riders with automated order batching, zone-based routing, and real-time status tracking.",
+    category: "Hyperlocal Logistics & E-Commerce",
     featured: true,
-    role: "Founder / Lead Developer",
-    organization: "Independent Product",
-    status: "Implemented & Active Development",
-    summary: "Mealno is a food delivery platform built from the ground up to solve logistical friction between local eateries and customers. Built with a high-performance Python backend and PostgreSQL, it provides streamlined ordering, inventory-aware menus, and operational dashboards.",
-    problemStatement: "Small and medium food businesses often face steep commissions and cumbersome interfaces on traditional aggregator apps. Mealno was conceived to provide a clean, streamlined ordering architecture with real-time operational transparency.",
-    proposedSolution: "Architected a dual-sided marketplace with an intuitive customer ordering UI and a resilient backend handling transactional order placement, cart calculations, address management, and order lifecycle statuses.",
+    role: "Founder / Lead Architect & Developer",
+    organization: "Mealno Tech (Independent Product)",
+    status: "Live in Production (mealno.in)",
+    summary: "Mealno is a production-deployed food delivery and cloud kitchen operations platform engineered with FastAPI, React 19, React Native, and serverless PostgreSQL/Redis. It automates geospatial delivery routing, vendor catalog management, and transactional order handoffs.",
+    problemStatement: "Traditional food delivery aggregators impose steep commission rates (25–35%) on local food businesses, while disjointed single-order dispatch models lead to high rider travel overhead, vehicle capacity underutilization, and delayed fulfillment.",
+    proposedSolution: "Engineered an end-to-end multi-tenant marketplace with 5 dedicated role portals (Customer, Kitchen, Rider, Zonal Admin, Super Admin). Built an automated geospatial order batching algorithm using Haversine geodesic distance clustering, cutting delivery logistics overhead.",
     myRoleAndContributions: [
-      "Designed and implemented the core backend services using Python and RESTful API standards.",
-      "Engineered the PostgreSQL database schema encompassing restaurants, menus, modifiers, carts, orders, and delivery tracking.",
-      "Implemented secure user registration, token-based authentication, and profile management.",
-      "Built restaurant-side management endpoints for real-time item availability toggles and price updates.",
-      "Designed structured notification endpoints for order status transitions (Placed, Confirmed, Preparing, Out for Delivery, Delivered)."
+      "Architected Multi-Tenant Backend & Security Layer: Engineered a high-performance REST API in FastAPI and SQLAlchemy across 5 distinct user roles (Customer, Cloud Kitchen, Rider, Zonal Admin, Super Admin), integrating dual-token JWT authentication (access & refresh rotation) with Redis-backed instant token revocation and account lockout protection.",
+      "Engineered Geospatial Routing & Order Batching Algorithm: Designed a real-time dispatch and geofencing engine utilizing the Haversine formula to validate vendor serviceability within a 2 km radius and automatically cluster orders within 0.7 km into multi-drop delivery batches, cutting rider dispatch overhead and fulfillment costs.",
+      "Implemented Real-Time Notification & Invoicing Pipeline: Integrated Firebase Cloud Messaging (FCM) background tasks for instant order handoffs between kitchens and couriers, and built an automated headless PDF invoice generator with transactional SMTP email dispatch upon order completion.",
+      "Built Responsive Portals & PWA Interfaces: Developed 5 dedicated React 19 dashboards styled with Material UI, implementing location-aware menus, dynamic cart validation, real-time analytics with Recharts, and PWA capabilities for offline resilience and mobile-first ordering.",
+      "Established Production CI/CD & Infrastructure: Configured Docker multi-stage builds deployed via GitHub Actions to Coolify PaaS, paired with Neon Serverless PostgreSQL (SSL pooling) and Upstash Redis."
     ],
-    technologies: ["Python", "FastAPI", "PostgreSQL", "REST APIs", "React.js", "JWT", "CSS3"],
+    technologies: [
+      "Python 3.11",
+      "FastAPI",
+      "React 19",
+      "React Native / Expo",
+      "TypeScript",
+      "PostgreSQL (Neon Serverless)",
+      "Redis (Upstash)",
+      "SQLAlchemy",
+      "Pydantic",
+      "Docker",
+      "Coolify PaaS",
+      "GitHub Actions",
+      "Firebase Cloud Messaging (FCM)",
+      "MapLibre GL / Google Maps",
+      "Material UI",
+      "Recharts"
+    ],
     features: [
       {
-        title: "Customer Ordering Workflow",
-        description: "Seamless browse-to-checkout flow with menu categorization, item customization, and cart validation."
+        title: "Haversine Geospatial Order Batching",
+        description: "Clusters pending orders within a 3–4.5 minute readiness window and 0.7 km radius into optimized multi-drop rider delivery routes."
       },
       {
-        title: "Restaurant Menu Management",
-        description: "Dynamic menu hierarchy supporting categories, item variants, pricing, and instantaneous availability toggles."
+        title: "5 Role-Based Operational Portals",
+        description: "Dedicated React 19 dashboards for Customers, Cloud Kitchens, Delivery Riders, Zonal Admins, and Super Administrators."
       },
       {
-        title: "Order Lifecycle Engine",
-        description: "State-driven order tracking with structured status notifications and order history."
+        title: "Dual-Token JWT & Redis Invalidation",
+        description: "Access & refresh token rotation with Upstash Redis blacklisting for instant cross-device session termination."
       },
       {
-        title: "Data Integrity & Transactions",
-        description: "Transactional order placement preventing race conditions in item inventory or pricing discrepancies."
+        title: "Transactional Cart & Stock Integrity",
+        description: "Atomic database transactions preventing inventory race conditions and pricing discrepancies during concurrent checkout surges."
+      },
+      {
+        title: "Instant Push & Invoicing",
+        description: "FCM mobile push notifications for instant kitchen-to-courier handoffs, alongside automated headless PDF receipts."
       }
     ],
     architecture: {
-      client: "Responsive client application presenting quick menu access, search filtering, and checkout steps.",
-      server: "Modular Python REST API with separation of routes, business controllers, and data access layers.",
-      database: "PostgreSQL database with indexed lookups on restaurant IDs and active customer sessions.",
-      security: "Encrypted password hashing (bcrypt), bearer tokens, and sanitized SQL parameters."
+      client: "5 React 19 web applications (user-web, vendor-page, delivery-web, admin-web, landing page) + React Native / Expo mobile app.",
+      server: "FastAPI asynchronous microservices deployed in Docker containers on Coolify PaaS behind Nginx reverse proxy.",
+      database: "Neon Serverless PostgreSQL with SSL connection pooling and Upstash Serverless Redis for distributed rate limiting.",
+      security: "SlowAPI rate limiting, Bcrypt password hashing, dual-token rotation, and sanitized SQL parameterized queries."
     },
     architectureFlow: [
-      "Customer selects menu items and triggers checkout",
-      "Backend validates cart items, live prices, and restaurant open status",
-      "Atomic database transaction commits order and clears active cart",
-      "Order status pipeline publishes updates to restaurant and customer views",
-      "Delivery and completion lifecycle recorded in audit history"
+      "Customer places order on React 19 client with real-time cart validation",
+      "FastAPI verifies vendor 2 km serviceability radius using Haversine coordinates",
+      "Atomic transaction commits order to PostgreSQL and triggers FCM kitchen notification",
+      "Order batching algorithm clusters nearby orders (0.7 km radius) into multi-drop routes",
+      "Rider accepts dispatch and coordinates delivery with live status tracking",
+      "System issues automated PDF invoice and transactional confirmation email"
     ],
     challenges: [
       {
-        challenge: "Handling concurrent orders without race conditions in pricing or item availability.",
-        solution: "Implemented database-level transactional locks during checkout commit to ensure price consistency."
+        challenge: "Balancing delivery dispatch latency with rider efficiency without stranding single orders or overloading riders with divergent geographic delivery paths.",
+        solution: "Engineered an automated clustering and batching algorithm in FastAPI that runs across active orders within a strict 3 to 4.5-minute readiness window. The system uses Haversine geodesic distance calculation to group up to 4 orders within a 0.7 km radius under the same zonal sector, while automatically routing orders with more than 10 items as direct single deliveries to prevent vehicle capacity bottlenecks."
       },
       {
-        challenge: "Designing an extensible menu schema capable of supporting complex item customizations (sizes, add-ons).",
-        solution: "Created normalized modifier and option relation tables linked to base menu items."
+        challenge: "Enforcing stateless JWT invalidation and brute-force defense without degrading API availability during Redis outages.",
+        solution: "Built a resilient Redis middleware layer that validates JTI blocklists on logout and tracks login failures with fail-open fallback mechanisms—ensuring core authentication remains operational even if the remote Redis cache experiences latency or intermittent disconnects."
       }
     ],
     learnings: [
-      "Deepened practical understanding of transactional database isolation levels and order processing pipelines.",
-      "Engineered end-to-end product architecture without third-party template dependencies.",
-      "Gained valuable perspective on business workflow modeling for on-demand logistics."
+      "Architected a complete high-availability marketplace without reliance on expensive third-party platforms.",
+      "Gained deep operational mastery of geospatial clustering mathematics and delivery batching heuristics.",
+      "Engineered automated containerized CI/CD pipelines deploying to self-hosted PaaS infrastructure."
     ],
-    github: "https://github.com/Subham-Kundu/mealno-platform", // Configurable link
-    liveDemo: null,
+    github: "https://github.com/mealno-tech/mealno-backend",
+    liveDemo: "https://mealno.in",
     screenshots: [
       {
-        title: "Mealno Ordering Experience",
-        caption: "Responsive ordering interface showcasing restaurant menus, category filters, and active carts.",
-        placeholderText: "Mealno Customer UI"
+        title: "Mealno Hyperlocal Ordering & Batching",
+        caption: "Customer ordering interface and cloud kitchen operational dispatch system live at mealno.in.",
+        placeholderText: "Mealno Hyperlocal Platform UI"
       },
       {
-        title: "Restaurant Menu & Item Management",
-        caption: "Partner management dashboard for editing prices, item availability, and operating hours.",
-        placeholderText: "Restaurant Admin Console"
+        title: "Geospatial Clustering Engine",
+        caption: "Haversine geodesic batching algorithm clustering multi-drop orders within a 0.7 km radius.",
+        placeholderText: "Geospatial Dispatch Engine"
+      },
+      {
+        title: "Cloud Kitchen Vendor Portal",
+        caption: "Live order processing, real-time item availability toggles, and revenue analytics for restaurant partners.",
+        placeholderText: "Mealno Vendor Dashboard"
       }
     ]
   },
   {
     id: "eeg-research",
-    title: "EEG Signal Classification & BCI Research",
-    subtitle: "Machine Learning & Deep Learning for Brain-Computer Interfaces",
-    tagline: "Signal processing, feature extraction, and neural network classification for EEG motor imagery on BCI Competition benchmark datasets.",
-    category: "AI & Machine Learning Research",
+    title: "EEG Signal Classification & Mental State Analysis Pipeline",
+    subtitle: "Biomedical Machine Learning & Deep Learning for Brain-Computer Interfaces",
+    tagline: "An end-to-end biomedical machine learning and deep learning pipeline that preprocesses multi-channel EEG brainwave signals, extracts spatio-temporal patterns, and classifies neurological and cognitive states with high accuracy for assistive brain-computer interfaces and mental state monitoring.",
+    category: "AI & Biomedical Signal Processing",
     featured: true,
     role: "Researcher & Algorithm Engineer",
-    organization: "Academic Research",
-    status: "Completed Experimental Phase",
-    summary: "An in-depth scientific study exploring Machine Learning and Deep Learning architectures for electroencephalography (EEG) motor imagery classification. Investigates spatial filtering (CSP), meta-heuristic optimization (Grey Wolf Optimizer), and lightweight convolutional architectures (EEGNet) on BCI Competition IV datasets.",
-    problemStatement: "EEG signals possess low signal-to-noise ratios, non-stationarity, and high intra-subject variability, making accurate motor imagery intention detection extremely challenging for assistive brain-computer interfaces.",
-    proposedSolution: "Applied advanced signal preprocessing, bandpass filtering, Common Spatial Patterns (CSP) for spatial covariance optimization, combined with Grey Wolf Optimizer (GWO) for hyperparameter tuning of Support Vector Machines (SVM). Evaluated performance in comparison with compact convolutional models (EEGNet).",
+    organization: "MAKAUT CSE Department / Academic Research",
+    status: "Validated Experimental Pipeline",
+    summary: "A scientifically rigorous computational pipeline built with MNE-Python, TensorFlow/Keras, and Scikit-learn. Evaluates Filter Bank Common Spatial Patterns (FB-CSP), Grey Wolf Optimizer (GWO) tuned Support Vector Machines, and compact EEGNet architectures on benchmark BCI Competition IV datasets.",
+    problemStatement: "Multi-channel raw EEG signals suffer from high non-stationarity, extremely low signal-to-noise ratios (microvolt level), and significant inter-subject variability, which frequently causes classical machine learning models to overfit or fail across acquisition sessions.",
+    proposedSolution: "Formulated an end-to-end leak-free pipeline incorporating standard 10–20 electrode montage mapping, 8–30 Hz Butterworth bandpass filtering (Mu and Beta rhythms), FastICA artifact rejection, and Filter Bank CSP across sub-bands. Evaluated GWO-tuned SVM kernels alongside parameter-efficient EEGNet depthwise separable convolutions under strict Stratified K-Fold cross-validation.",
     myRoleAndContributions: [
-      "Processed raw EEG signal time-series from standard BCI Competition IV 2a/2b datasets.",
-      "Implemented frequency band filtering (Mu and Beta rhythms: 8–30 Hz) and artifact reduction.",
-      "Formulated Common Spatial Pattern (CSP) spatial filters to maximize variance between motor imagery classes.",
-      "Developed a meta-heuristic optimization pipeline using Grey Wolf Optimizer (GWO) to tune SVM classification kernels.",
-      "Implemented and evaluated EEGNet architecture for end-to-end temporal-spatial feature extraction.",
-      "Conducted rigorous cross-validation and comparative analysis across subject-specific sessions."
+      "Architected an End-to-End Signal Preprocessing Pipeline: Designed a scientifically rigorous, leak-free EEG preprocessing workflow using MNE-Python, applying average re-referencing, standard 10–20 electrode montage mapping, 8–30 Hz Butterworth bandpass filtering (Mu and Beta rhythms), and FastICA for ocular and muscular artifact rejection.",
+      "Formulated Advanced Spatial & Frequency Feature Extraction: Implemented Common Spatial Patterns (CSP) and Filter Bank CSP (FB-CSP) across sub-bands (8–12 Hz, 12–16 Hz, 16–20 Hz, 20–30 Hz) combined with Multitaper Power Spectral Density (PSD) to maximize class-discriminative spatial covariance.",
+      "Engineered Hybrid ML & Deep Learning Architectures: Developed an SVM classification pipeline optimized via Grey Wolf Optimizer (GWO) metaheuristic hyperparameter tuning, and constructed a compact EEGNet convolutional architecture (depthwise and separable 2D convolutions) for end-to-end spatio-temporal feature learning.",
+      "Conducted Rigorous Cross-Validation: Evaluated classification accuracy across subject-specific sessions on BCI Competition IV 2a & 2b datasets, preventing data leakage through pipeline-isolated transformers."
     ],
-    technologies: ["Python", "Machine Learning", "EEG Signal Processing", "CSP", "SVM", "GWO", "EEGNet", "NumPy", "SciPy"],
+    technologies: [
+      "Python",
+      "MNE-Python",
+      "TensorFlow / Keras",
+      "Scikit-learn",
+      "NumPy & SciPy",
+      "Matplotlib",
+      "Common Spatial Patterns (CSP)",
+      "Filter Bank CSP (FB-CSP)",
+      "Grey Wolf Optimizer (GWO)",
+      "EEGNet",
+      "FastICA",
+      "SVM (RBF Kernel)"
+    ],
     features: [
       {
-        title: "Signal Preprocessing Pipeline",
-        description: "Butterworth bandpass filtering, epoch segmentation, and spatial baseline correction."
+        title: "Leak-Free Preprocessing Pipeline",
+        description: "Average re-referencing, 10–20 montage alignment, 8–30 Hz Butterworth filtering, and FastICA ocular artifact removal."
       },
       {
-        title: "Common Spatial Patterns (CSP)",
-        description: "Calculates spatial projections that maximize the variance of one class while minimizing that of the other."
+        title: "Filter Bank CSP (FB-CSP)",
+        description: "Frequency sub-band decomposition (8–12, 12–16, 16–20, 20–30 Hz) isolating discriminative sensorimotor desynchronization."
       },
       {
-        title: "GWO-Tuned Support Vector Machine",
-        description: "Uses Grey Wolf Optimizer to explore optimal penalty parameter C and RBF kernel parameter gamma."
+        title: "GWO Metaheuristic SVM Tuning",
+        description: "Grey Wolf Optimizer algorithm exploring continuous hyperplanes for optimal SVM penalty C and gamma parameters."
       },
       {
-        title: "Deep Learning with EEGNet",
-        description: "Compact convolutional neural network featuring 2D temporal convolution followed by depthwise and separable convolutions."
+        title: "EEGNet Deep Learning",
+        description: "Compact CNN with 2D temporal convolution followed by depthwise and separable convolutions for efficient spatial-temporal learning."
       }
     ],
     architecture: {
-      client: "Analytical data visualization notebooks and performance evaluation charts.",
-      server: "Python signal processing pipelines leveraging NumPy, SciPy, and ML frameworks.",
-      database: "Standardized BCI Competition IV dataset archives (GDF/MAT format).",
-      security: "Anonymized, publicly benchmarked scientific datasets."
+      client: "MNE interactive topographic visualizers, ERP analysis plots, and analytical evaluation notebooks.",
+      server: "Python scientific data processing pipeline utilizing NumPy, SciPy, MNE, and TensorFlow.",
+      database: "Binary biomedical signal archives (.gdf - General Data Format) from BCI Competition IV.",
+      security: "Anonymized, standardized public scientific benchmark datasets."
     },
     architectureFlow: [
-      "Raw Multi-channel EEG Data (BCI Competition IV 2a/2b)",
-      "Bandpass Filtering (8-30 Hz Mu/Beta rhythm extraction)",
-      "Trial Segmentation & Baseline Normalization",
-      "Spatial Covariance Filtering via Common Spatial Patterns (CSP)",
-      "Feature Vector Formulation & GWO Hyperparameter Optimization",
-      "Classification using Optimized SVM vs. End-to-end EEGNet",
-      "Subject-wise Accuracy & Kappa Metric Evaluation"
+      "Raw Multi-Channel EEG Signals (BCI Competition IV 2a/2b .gdf files)",
+      "Average re-referencing & standard 10–20 electrode montage mapping",
+      "8–30 Hz Butterworth bandpass filtering (Mu & Beta sensorimotor rhythms)",
+      "FastICA component decomposition to remove ocular & muscular artifacts",
+      "Filter Bank CSP spatial covariance feature extraction across 4 sub-bands",
+      "Classification & evaluation using GWO-tuned SVM vs. End-to-end EEGNet",
+      "Leak-free Stratified K-Fold cross-validation metric verification"
     ],
     challenges: [
       {
-        challenge: "High inter-subject variability across different EEG acquisition sessions.",
-        solution: "Employed subject-specific calibration models and spatial filtering to isolate distinctive individual motor rhythms."
-      },
-      {
-        challenge: "Risk of overfitting due to high-dimensional channel features and limited trial counts.",
-        solution: "Utilized regularized CSP filtering and strict k-fold cross-validation routines to prevent data leakage."
+        challenge: "Multi-channel raw EEG signals suffer from high non-stationarity, extremely low signal-to-noise ratios (SNR at microvolt levels), and significant inter-subject variability, which frequently causes classical models to overfit or fail across sessions.",
+        solution: "Applied Filter Bank Common Spatial Patterns (FB-CSP) to isolate frequency-specific spatial projections and integrated strict leak-free Stratified K-Fold cross-validation. Additionally, utilized EEGNet's parameter-efficient depthwise separable convolutions to prevent overfitting on limited trial counts and maintain high generalization across subject recording sessions."
       }
     ],
     learnings: [
-      "Deepened algorithmic knowledge of neurotechnological signal processing and mathematical spatial filtering.",
-      "Acquired hands-on experience in meta-heuristic optimization techniques applied to machine learning.",
-      "Strengthened scientific rigor in evaluating machine learning models against benchmark literature."
+      "Mastered mathematical formulations of spatial covariance matrices and eigenvalue decomposition in spatial filtering.",
+      "Developed deep expertise in metaheuristic optimization algorithms (GWO) applied to high-dimensional machine learning.",
+      "Formulated reproducible, peer-reviewed scientific methodology for neurotechnological signal analysis."
     ],
     github: "https://github.com/Subham-Kundu-05/eeg-mental-health-detection",
     liveDemo: null,
     screenshots: [
       {
-        title: "EEG Signal Processing & CSP Flow",
-        caption: "Spatial pattern projections distinguishing left-hand vs. right-hand motor imagery trials.",
-        placeholderText: "EEG Spatial Filtering & Feature Space"
+        title: "EEG Topographic & Spatial Covariance Analysis",
+        caption: "Topographic projection maps distinguishing motor imagery brainwave rhythms across 22 channels.",
+        placeholderText: "EEG Spatial Filtering & Topographic Projections"
       },
       {
-        title: "Model Accuracy & Evaluation Comparison",
-        caption: "Comparative metric evaluation across CSP-SVM, GWO-SVM, and EEGNet.",
-        placeholderText: "Algorithmic Performance Analysis"
+        title: "Comparative Algorithmic Benchmarking",
+        caption: "Cross-validation accuracy and Kappa coefficient comparisons across CSP-SVM, GWO-SVM, and EEGNet.",
+        placeholderText: "Biomedical Model Evaluation Benchmarks"
       }
     ]
   },
   {
-    id: "ai-chatbot",
-    title: "AI Conversational Chatbot",
-    subtitle: "Contextual Query Resolution & NLP Integration",
-    tagline: "Intelligent chatbot service for user inquiry triage and contextual assistance.",
-    category: "AI & Integrations",
+    id: "edupre",
+    title: "Edupre",
+    subtitle: "Academic Management & Attendance Portal",
+    tagline: "A role-based academic portal that enables institutions, educators, and students to manage department rosters, record daily subject-wise attendance, and audit academic records through specialized dashboards.",
+    category: "EdTech & Academic Management",
     featured: false,
     role: "Full-Stack Developer",
-    summary: "Designed and integrated a conversational chatbot module to handle customer FAQs, triage medical inquiries, and deliver guided navigation for web applications.",
-    technologies: ["Python", "FastAPI", "NLP", "React.js", "REST APIs"],
-    github: null
-  },
-  {
-    id: "google-auth-service",
-    title: "OAuth2 & Google Authentication Service",
-    subtitle: "Secure Single Sign-On Architecture",
-    tagline: "Standardized authentication micro-module supporting OAuth2 verification and JWT token lifecycle.",
-    category: "Security & Auth",
-    featured: false,
-    role: "Backend Developer",
-    summary: "Built a reusable OAuth2 authentication module enabling Google Single Sign-On, token refresh mechanisms, and secure user claim mapping across distributed services.",
-    technologies: ["Python", "OAuth2", "Google APIs", "JWT", "PostgreSQL"],
-    github: null
-  },
-  {
-    id: "notification-system",
-    title: "Multi-Channel Notification Engine",
-    subtitle: "Asynchronous Alerting & Email Dispatch",
-    tagline: "Event-driven notification system for transaction milestones, appointment reminders, and user alerts.",
-    category: "Backend & Messaging",
-    featured: false,
-    role: "Backend Developer",
-    summary: "Engineered an asynchronous notification dispatcher that formats and sends transactional email notifications, in-app badges, and administrative alerts.",
-    technologies: ["Python", "REST APIs", "PostgreSQL", "SMTP", "Asynchronous Workers"],
-    github: null
-  },
-  {
-    id: "edupre",
-    title: "Edupre Learning Platform",
-    subtitle: "Educational Resources & Quiz Engine",
-    tagline: "Interactive learning platform with curated study guides, self-assessment quizzes, and student analytics.",
-    category: "Web Applications",
-    featured: false,
-    role: "Frontend & Backend Developer",
-    summary: "Developed a responsive web platform facilitating course notes distribution, mock tests, and performance tracking for engineering and competitive students.",
-    technologies: ["React.js", "JavaScript", "HTML5", "CSS3", "REST APIs"],
+    summary: "Built a 3-tier academic management portal featuring isolated workflows for Administrators, Teachers, and Students. Supports department cohort provisioning (BCS3A–BCS3D), real-time subject-wise attendance tracking, and historical record filtering.",
+    technologies: ["JavaScript (ES6+)", "HTML5", "CSS3", "React.js", "Web Storage API", "Flexbox/Grid"],
     github: "https://github.com/Subham-Kundu-05/edupre1"
   },
   {
     id: "weather-application",
-    title: "Atmosphere Real-time Weather",
-    subtitle: "Global Weather Tracking & Dynamic Forecasts",
-    tagline: "Live meteorological application providing multi-city weather insights, atmospheric metrics, and dynamic conditions.",
-    category: "Web Applications",
+    title: "Atmosphere",
+    subtitle: "Real-Time Weather Forecasting Dashboard",
+    tagline: "A responsive weather forecasting dashboard that consumes live meteorological REST APIs to deliver instant city-level weather telemetry, temperature extremes, humidity levels, and atmospheric metrics.",
+    category: "Frontend Web Application",
     featured: false,
     role: "Frontend Developer",
-    summary: "Built a weather dashboard fetching real-time telemetry from public weather APIs, presenting animated weather states, UV index, humidity, and hourly trends.",
-    technologies: ["React.js", "REST APIs", "CSS Modules", "JavaScript"],
+    summary: "Engineered a live meteorological dashboard consuming OpenWeatherMap REST APIs with asynchronous Fetch/await patterns, defensive status verification, and responsive multi-card environmental telemetry.",
+    technologies: ["JavaScript (ES6+)", "Bootstrap 5", "HTML5", "CSS3", "OpenWeatherMap API", "Fetch API"],
     github: "https://github.com/Subham-Kundu-05/weather-web"
   },
   {
-    id: "recipe-book",
-    title: "Culinary Recipe Book",
-    subtitle: "Interactive Cooking Companion & Recipe Catalog",
-    tagline: "Recipe organization portal featuring nutritional filters, ingredient checklists, and step-by-step guides.",
-    category: "Web Applications",
+    id: "sk-calculator",
+    title: "Interactive Web Calculator",
+    subtitle: "Expression Evaluation & Precision Calculation Engine",
+    tagline: "A responsive, browser-based arithmetic calculator providing instant expression evaluation, input stream manipulation, and an intuitive glassmorphic user interface.",
+    category: "Frontend Web Application",
+    featured: false,
+    role: "Frontend Developer (CodSoft Internship)",
+    summary: "Developed during the CodSoft engineering internship, featuring a chained arithmetic evaluation engine, dynamic input stream sanitization preventing consecutive operators, and a retro-modern glassmorphic UI.",
+    technologies: ["JavaScript (ES6+)", "HTML5", "CSS3", "DOM APIs", "Event-Driven Architecture"],
+    github: "https://github.com/Subham-Kundu-05/CODSOFT-task3"
+  },
+  {
+    id: "sk-travelers",
+    title: "SK Travelers",
+    subtitle: "Destination & Tourism Landing Page",
+    tagline: "A modern, visually immersive travel exploration landing page designed to showcase destination itineraries, travel guides, and booking call-to-actions across desktop and mobile devices.",
+    category: "Frontend Web Application",
     featured: false,
     role: "Frontend Developer",
-    summary: "Created a modern culinary application allowing users to search, filter by dietary preferences, bookmark favorite recipes, and scale ingredient quantities dynamically.",
-    technologies: ["React.js", "JavaScript", "Material UI", "Local Storage"],
+    summary: "Designed a responsive travel destination showcase featuring transparent sticky navigation, hover-zoom card micro-interactions (Goa, Kashmir, Ladakh), and high-contrast backdrop text overlays.",
+    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "Remix Icon", "CSS Grid & Flexbox"],
+    github: "https://github.com/Subham-Kundu-05/lovebird"
+  },
+  {
+    id: "mili-ai-chatbot",
+    title: "Mili Conversational AI Triage Engine",
+    subtitle: "Graph-Based FSM Chatbot & Clinical Intake System",
+    tagline: "Role-aware conversational AI engine dynamically adapting to Guest, Patient, and Clinician personas with zero hallucination risk.",
+    category: "AI & Healthcare Conversational Systems",
+    featured: false,
+    role: "AI Product Engineer (CureALife)",
+    summary: "Engineered a custom Graph-based Finite State Machine (FSM) conversational engine running on FastAPI and asyncpg. Evaluates patient symptoms, routes appointment bookings, and automatically generates support tickets on edge cases.",
+    technologies: ["Python", "FastAPI", "PostgreSQL (asyncpg)", "React 18", "Material UI", "FSM Architecture"],
+    github: null
+  },
+  {
+    id: "google-auth-service",
+    title: "Google OAuth (SSO) & Profile Resolution",
+    subtitle: "Smart Account Linking & Family Member Selector",
+    tagline: "One-click Google authentication validating ID tokens on FastAPI with automatic email matching and deep-link preservation.",
+    category: "Authentication & Security",
+    featured: false,
+    role: "Backend & Full-Stack Developer (CureALife)",
+    summary: "Built both frontend (@react-oauth/google) and backend endpoints verifying Google ID tokens, auto-linking accounts via encrypted email hashes, and enabling family profile selection (rel_id) while preserving appointment booking intent.",
+    technologies: ["FastAPI", "Google Identity Services", "OAuth2", "JWT", "PostgreSQL", "React 18"],
+    github: null
+  },
+  {
+    id: "notification-scheduler-system",
+    title: "Mission-Critical Medication & Vaccine Scheduler",
+    subtitle: "Timezone-Aware Interval Engine & High-Priority Push",
+    tagline: "Distributed background schedulers enforcing medication adherence and 7-day vaccination advance/overdue tracking.",
+    category: "Distributed Schedulers & Alerting",
+    featured: false,
+    role: "Backend Developer (CureALife)",
+    summary: "Engineered Asia/Kolkata timezone-normalized APScheduler jobs checking dosage logs against current time. Dispatches high-priority Android notifications via Expo with interactive lock-screen actions (Take/Snooze/Skip) and SendGrid emails.",
+    technologies: ["Python", "APScheduler", "Expo Server Push API", "SendGrid", "PostgreSQL (PGCRYPTO)"],
     github: null
   }
 ];

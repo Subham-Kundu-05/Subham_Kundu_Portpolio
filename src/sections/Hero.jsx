@@ -307,14 +307,14 @@ const Hero = () => {
                       <span style={{ color: '#94a3b8' }}>stack:</span> [
                     </Typography>
                     <Box sx={{ pl: 2, color: '#38bdf8', fontFamily: 'inherit' }}>
-                      "Python / FastAPI",<br />
-                      "React / Material UI",<br />
-                      "PostgreSQL / Relational",<br />
-                      "AI & LLM Integration"
+                      "FastAPI / Python 3.11+",<br />
+                      "React 18 & Vite Monorepo",<br />
+                      "PostgreSQL / PGCRYPTO",<br />
+                      "Mili AI Chatbot & Schedulers"
                     </Box>
                     <Typography component="div" sx={{ fontFamily: 'inherit' }}>],</Typography>
                     <Typography component="div" sx={{ fontFamily: 'inherit' }}>
-                      <span style={{ color: '#94a3b8' }}>leadExperience:</span> <span style={{ color: '#10b981' }}>"CareBridge Healthcare"</span>,
+                      <span style={{ color: '#94a3b8' }}>currentRole:</span> <span style={{ color: '#10b981' }}>"CureALife (Joined Aug 2025)"</span>,
                     </Typography>
                     <Typography component="div" sx={{ fontFamily: 'inherit' }}>
                       <span style={{ color: '#94a3b8' }}>passion:</span> <span style={{ color: '#f59e0b' }}>"Robust Architectures & Clean UX"</span>
