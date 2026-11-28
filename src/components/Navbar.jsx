@@ -21,10 +21,12 @@ import { personalData } from '../data/personal';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { scrollToElement } from '../utils/helpers';
 import profileImage from '../SubhamProfile.jpeg';
+import { useResumeModal } from '../context/ResumeModalContext';
 
 const sectionList = ['hero', 'about', 'skills', 'experience', 'projects', 'research', 'education', 'contact'];
 
 const Navbar = () => {
+  const { openResumeModal } = useResumeModal();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -195,13 +197,10 @@ const Navbar = () => {
               <ThemeToggle />
 
               <Button
-                component="a"
-                href={personalData.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
                 variant="outlined"
                 color="primary"
                 size="small"
+                onClick={openResumeModal}
                 startIcon={<FileDown size={16} />}
                 sx={{
                   display: { xs: 'none', sm: 'inline-flex' },
@@ -321,12 +320,12 @@ const Navbar = () => {
 
         <Box sx={{ pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
           <Button
-            component="a"
-            href={personalData.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
             variant="contained"
             fullWidth
+            onClick={() => {
+              setMobileOpen(false);
+              openResumeModal();
+            }}
             startIcon={<FileDown size={18} />}
             sx={{ mb: 1.5 }}
           >

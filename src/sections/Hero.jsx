@@ -10,8 +10,10 @@ import { ArrowDown, FileDown, FolderGit2, Mail, Sparkles, Terminal, Code2, Serve
 import { personalData } from '../data/personal';
 import SocialLinks from '../components/SocialLinks';
 import { scrollToElement } from '../utils/helpers';
+import { useResumeModal } from '../context/ResumeModalContext';
 
 const Hero = () => {
+  const { openResumeModal } = useResumeModal();
   return (
     <Box
       id="hero"
@@ -187,12 +189,9 @@ const Hero = () => {
                 </Button>
 
                 <Button
-                  component="a"
-                  href={personalData.resumePath}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   variant="outlined"
                   size="large"
+                  onClick={openResumeModal}
                   startIcon={<FileDown size={18} />}
                   sx={{
                     borderRadius: '12px',
