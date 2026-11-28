@@ -10,7 +10,7 @@ import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import Tooltip from '@mui/material/Tooltip';
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Send, Copy, Check, MessageSquare } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, Send, Copy, Check, MessageSquare } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { personalData } from '../data/personal';
 import { copyToClipboard } from '../utils/helpers';
@@ -25,6 +25,7 @@ const Contact = () => {
 
   const [errors, setErrors] = useState({});
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
@@ -83,6 +84,15 @@ const Contact = () => {
     if (success) {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2500);
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    if (!personalData.phone) return;
+    const success = await copyToClipboard(personalData.phone);
+    if (success) {
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2500);
     }
   };
 
@@ -169,6 +179,72 @@ const Contact = () => {
                   </Box>
                 </CardContent>
               </Card>
+
+              {/* Phone Card */}
+              {personalData.phone && (
+                <Card
+                  sx={{
+                    p: 2.5,
+                    borderRadius: '16px',
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    backgroundColor: (theme) =>
+                      theme.palette.mode === 'dark' ? 'rgba(15, 20, 34, 0.7)' : '#ffffff',
+                  }}
+                >
+                  <CardContent sx={{ p: '0 !important' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          borderRadius: '10px',
+                          backgroundColor: (theme) =>
+                            theme.palette.mode === 'dark' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.08)',
+                          color: '#10b981',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Phone size={20} />
+                      </Box>
+                      <Box>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+                          DIRECT PHONE / WHATSAPP
+                        </Typography>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                          {personalData.phone}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                      <Button
+                        component="a"
+                        href={`tel:${personalData.phoneRaw || personalData.phone}`}
+                        variant="contained"
+                        color="success"
+                        size="small"
+                        startIcon={<Phone size={15} />}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                      >
+                        Call Now
+                      </Button>
+
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        onClick={handleCopyPhone}
+                        startIcon={copiedPhone ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                      >
+                        {copiedPhone ? 'Copied!' : 'Copy Number'}
+                      </Button>
+                    </Box>
+                  </CardContent>
+                </Card>
+              )}
 
               {/* LinkedIn & GitHub Profiles Card */}
               <Card

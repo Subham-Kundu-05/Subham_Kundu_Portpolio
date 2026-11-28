@@ -378,17 +378,5 @@ export const projectsData = [
     summary: "Built both frontend (@react-oauth/google) and backend endpoints verifying Google ID tokens, auto-linking accounts via encrypted email hashes, and enabling family profile selection (rel_id) while preserving appointment booking intent.",
     technologies: ["FastAPI", "Google Identity Services", "OAuth2", "JWT", "PostgreSQL", "React 18"],
     github: null
-  },
-  {
-    id: "notification-scheduler-system",
-    title: "Mission-Critical Medication & Vaccine Scheduler",
-    subtitle: "Timezone-Aware Interval Engine & High-Priority Push",
-    tagline: "Distributed background schedulers enforcing medication adherence and 7-day vaccination advance/overdue tracking.",
-    category: "Distributed Schedulers & Alerting",
-    featured: false,
-    role: "Backend Developer (CureALife)",
-    summary: "Engineered Asia/Kolkata timezone-normalized APScheduler jobs checking dosage logs against current time. Dispatches high-priority Android notifications via Expo with interactive lock-screen actions (Take/Snooze/Skip) and SendGrid emails.",
-    technologies: ["Python", "APScheduler", "Expo Server Push API", "SendGrid", "PostgreSQL (PGCRYPTO)"],
-    github: null
   }
 ];

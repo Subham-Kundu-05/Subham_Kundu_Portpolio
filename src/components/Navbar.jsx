@@ -12,6 +12,7 @@ import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Container from '@mui/material/Container';
+import Avatar from '@mui/material/Avatar';
 import useScrollTrigger from '@mui/material/useScrollTrigger';
 import { Menu, X, FileDown, ArrowUpRight } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
@@ -19,6 +20,7 @@ import { navItems } from '../data/social';
 import { personalData } from '../data/personal';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { scrollToElement } from '../utils/helpers';
+import profileImage from '../SubhamProfile.jpeg';
 
 const sectionList = ['hero', 'about', 'skills', 'experience', 'projects', 'research', 'education', 'contact'];
 
@@ -82,22 +84,20 @@ const Navbar = () => {
                 userSelect: 'none',
               }}
             >
-              <Box
+              <Avatar
+                src={profileImage}
+                alt={personalData.name}
                 sx={{
-                  width: 38,
-                  height: 38,
+                  width: 40,
+                  height: 40,
                   borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  border: '2px solid',
+                  borderColor: 'primary.main',
                   boxShadow: '0 4px 14px rgba(59, 130, 246, 0.35)',
                 }}
               >
-                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#ffffff', letterSpacing: '0.05em' }}>
-                  SK
-                </Typography>
-              </Box>
+                SK
+              </Avatar>
               <Box>
                 <Typography
                   variant="subtitle1"
@@ -240,21 +240,19 @@ const Navbar = () => {
         <Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Box
+              <Avatar
+                src={profileImage}
+                alt={personalData.name}
                 sx={{
-                  width: 32,
-                  height: 32,
+                  width: 34,
+                  height: 34,
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  border: '2px solid',
+                  borderColor: 'primary.main',
                 }}
               >
-                <Typography variant="body2" sx={{ fontWeight: 800, color: '#ffffff' }}>
-                  SK
-                </Typography>
-              </Box>
+                SK
+              </Avatar>
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                 {personalData.name}
               </Typography>

@@ -15,10 +15,17 @@ export const socialLinks = [
   },
   {
     name: "Email",
-    url: "mailto:subhamkundu.dev@gmail.com",
-    username: "subhamkundu.dev@gmail.com",
+    url: "mailto:subhamkundu703@gmail.com",
+    username: "subhamkundu703@gmail.com",
     icon: "Mail",
     label: "Send an Email"
+  },
+  {
+    name: "Phone",
+    url: "tel:+918116952030",
+    username: "+91 8116952030",
+    icon: "Phone",
+    label: "Call Subham Kundu"
   }
 ];
 

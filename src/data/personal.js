@@ -10,7 +10,10 @@ export const personalData = {
     "As an independent founder and engineer, I architected Mealno, a hyperlocal cloud kitchen and food delivery platform (live at mealno.in) featuring Haversine geospatial order batching, multi-tenant RBAC, and serverless PostgreSQL/Redis. My academic research focuses on biomedical signal processing, developing leak-free EEG classification pipelines using MNE-Python, Filter Bank CSP, GWO-tuned SVMs, and EEGNet."
   ],
   location: "Kolkata, West Bengal, India",
-  email: "subhamkundu.dev@gmail.com",
+  email: "subhamkundu703@gmail.com",
+  phone: "+91 8116952030",
+  phoneRaw: "+918116952030",
+  profileImage: "/images/profile/SubhamProfile.jpeg",
   github: "https://github.com/Subham-Kundu-05",
   githubUsername: "Subham-Kundu-05",
   linkedin: "https://www.linkedin.com/in/subham-kundu-050802sk",

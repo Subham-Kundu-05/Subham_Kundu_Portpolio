@@ -2,13 +2,14 @@ import React from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { socialLinks } from '../data/social';
 
 const iconMap = {
   Github: Github,
   Linkedin: Linkedin,
   Mail: Mail,
+  Phone: Phone,
 };
 
 const SocialLinks = ({ sx = {}, size = 'medium', variant = 'icon' }) => {
@@ -22,8 +23,8 @@ const SocialLinks = ({ sx = {}, size = 'medium', variant = 'icon' }) => {
             <IconButton
               component="a"
               href={item.url}
-              target={item.url.startsWith('mailto:') ? undefined : '_blank'}
-              rel={item.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              target={item.url.startsWith('mailto:') || item.url.startsWith('tel:') ? undefined : '_blank'}
+              rel={item.url.startsWith('mailto:') || item.url.startsWith('tel:') ? undefined : 'noopener noreferrer'}
               aria-label={item.label}
               size={size}
               sx={{

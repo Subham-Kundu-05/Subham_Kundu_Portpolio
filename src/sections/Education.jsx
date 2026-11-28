@@ -90,11 +90,29 @@ const Education = () => {
                       </Box>
                     </Box>
 
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, color: 'text.secondary' }}>
-                      <Calendar size={16} />
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                        {edu.period}
-                      </Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, color: 'text.secondary', flexWrap: 'wrap' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                        <Calendar size={16} />
+                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                          {edu.period}
+                        </Typography>
+                      </Box>
+                      {edu.cgpa && (
+                        <Chip
+                          label={`CGPA: ${edu.cgpa}`}
+                          size="small"
+                          color="primary"
+                          sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                        />
+                      )}
+                      {edu.score && (
+                        <Chip
+                          label={`Score: ${edu.score}`}
+                          size="small"
+                          color="primary"
+                          sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                        />
+                      )}
                       <Chip
                         label={edu.status}
                         size="small"

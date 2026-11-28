@@ -1,9 +1,9 @@
 export const experienceData = [
   {
     id: "curealife-healthtech",
-    company: "CureALife (CureALyF / CareBridge Healthcare System)",
-    role: "Full-Stack Developer / AI Product Engineer",
-    period: "August 2025 – Present",
+    company: "Curealyf Healthtech Private Limited",
+    role: "AI Product Research & Development Specialist",
+    period: "Aug 2025 – Present",
     employmentType: "Full-time / Active",
     location: "Kolkata, India",
     department: "Core Engineering & AI Product Innovation",
