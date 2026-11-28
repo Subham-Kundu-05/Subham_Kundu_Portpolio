@@ -95,9 +95,9 @@ const Navbar = () => {
                   },
                 }}
                 sx={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '10px',
+                  width: 44,
+                  height: 44,
+                  borderRadius: '12px',
                   border: '2px solid',
                   borderColor: 'primary.main',
                   boxShadow: '0 4px 14px rgba(59, 130, 246, 0.35)',
@@ -259,9 +259,9 @@ const Navbar = () => {
                   },
                 }}
                 sx={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: '8px',
+                  width: 38,
+                  height: 38,
+                  borderRadius: '10px',
                   border: '2px solid',
                   borderColor: 'primary.main',
                   overflow: 'hidden',

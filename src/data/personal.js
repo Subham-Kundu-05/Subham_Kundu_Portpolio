@@ -16,8 +16,8 @@ export const personalData = {
   profileImage: "/images/profile/SubhamProfile.jpeg",
   // Image framing and zoom controls for header avatar:
   avatarSettings: {
-    objectPosition: "center 20%", // Vertical/horizontal focus: e.g. "center top", "center 15%", "50% 30%"
-    zoom: 1.15, // Zoom scale: 1 = normal, 1.2 = zoom in 20%, 0.9 = zoom out
+    objectPosition: "center center",
+    zoom: 1.0,
   },
   github: "https://github.com/Subham-Kundu-05",
   githubUsername: "Subham-Kundu-05",
