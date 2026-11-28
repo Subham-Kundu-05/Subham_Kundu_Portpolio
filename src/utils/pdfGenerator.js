@@ -2,13 +2,26 @@ import { jsPDF } from 'jspdf';
 import { resumeHeader, educationData, resumeRoles } from '../data/resumes.js';
 
 /**
+ * Role-specific vertical spacing configurations to ensure each resume
+ * fills 100% of the single page comfortably with balanced line spacing.
+ */
+const ROLE_SPACING_CONFIG = {
+  backend:   { lineSpacing: 3.75, bulletGap: 1.35, skillGap: 4.2, secGap: 3.8 },
+  fullstack: { lineSpacing: 3.92, bulletGap: 1.60, skillGap: 4.4, secGap: 4.2 },
+  frontend:  { lineSpacing: 3.84, bulletGap: 1.50, skillGap: 4.3, secGap: 4.0 },
+  aiml:      { lineSpacing: 3.84, bulletGap: 1.50, skillGap: 4.3, secGap: 4.0 },
+  sde:       { lineSpacing: 3.92, bulletGap: 1.60, skillGap: 4.4, secGap: 4.2 },
+};
+
+/**
  * Generates an ATS-compliant, single-page PDF resume matching Subham Kundu's exact format.
- * Calibrated vertical spacing ensures balanced top-to-bottom layout without empty bottom space.
+ * Dynamically calibrated spacing ensures full-page vertical coverage with generous line spacing.
  * @param {string} roleKey - 'backend' | 'fullstack' | 'frontend' | 'aiml' | 'sde'
  * @returns {jsPDF} The generated jsPDF document instance
  */
 export const generateResumePDF = (roleKey = 'backend') => {
   const roleData = resumeRoles[roleKey] || resumeRoles.backend;
+  const cfg = ROLE_SPACING_CONFIG[roleKey] || ROLE_SPACING_CONFIG.backend;
 
   // Standard A4: 210mm x 297mm
   const doc = new jsPDF({
@@ -58,13 +71,13 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(10.5);
     doc.setTextColor(...black);
     doc.text(title, leftMargin, y);
-    y += 1.3;
+    y += 1.4;
 
     // Draw thin horizontal separator line
     doc.setDrawColor(0, 0, 0);
     doc.setLineWidth(0.35);
     doc.line(leftMargin, y, rightMargin, y);
-    y += 4.0;
+    y += 4.2;
   };
 
   // Helper function for bullet points
@@ -76,10 +89,10 @@ export const generateResumePDF = (roleKey = 'backend') => {
     // Bullet character
     doc.text('\u2022', leftMargin + bulletIndent, y);
 
-    // Wrapped bullet text
+    // Wrapped bullet text with role-calibrated line spacing
     const lines = doc.splitTextToSize(text, maxWidth);
     doc.text(lines, leftMargin + textIndent, y);
-    y += lines.length * 3.65 + 1.25;
+    y += lines.length * cfg.lineSpacing + cfg.bulletGap;
   };
 
   // ==========================================
@@ -92,7 +105,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
   doc.setTextColor(...charcoal);
   const summaryLines = doc.splitTextToSize(roleData.summary, contentWidth);
   doc.text(summaryLines, leftMargin, y);
-  y += summaryLines.length * 3.65 + 3.6;
+  y += summaryLines.length * cfg.lineSpacing + cfg.secGap;
 
   // ==========================================
   // 2. TECHNICAL SKILLS
@@ -116,21 +129,21 @@ export const generateResumePDF = (roleKey = 'backend') => {
     const itemsWidth = doc.getTextWidth(skill.items);
     if (itemsWidth <= availableWidthForItems) {
       doc.text(skill.items, leftMargin + prefixWidth, y);
-      y += 4.0;
+      y += cfg.skillGap;
     } else {
       // Split items with hanging indent
       const splitLines = doc.splitTextToSize(skill.items, availableWidthForItems);
       doc.text(splitLines[0], leftMargin + prefixWidth, y);
-      y += 3.65;
+      y += cfg.lineSpacing;
       for (let i = 1; i < splitLines.length; i++) {
         doc.text(splitLines[i], leftMargin + 8, y);
-        y += 3.65;
+        y += cfg.lineSpacing;
       }
       y += 0.5;
     }
   });
 
-  y += 3.6;
+  y += cfg.secGap;
 
   // ==========================================
   // 3. PROFESSIONAL EXPERIENCE
@@ -162,7 +175,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
     renderBullet(bullet, 3, 6.5, contentWidth - 6.5);
   });
 
-  y += 3.6;
+  y += cfg.secGap;
 
   // ==========================================
   // 4. PROJECT EXPERIENCE
@@ -174,18 +187,18 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(8.8);
     doc.setTextColor(...black);
     doc.text(proj.name, leftMargin, y);
-    y += 3.7;
+    y += 3.8;
 
     proj.bullets.forEach((bullet) => {
       renderBullet(bullet, 3, 6.5, contentWidth - 6.5);
     });
 
     if (pIdx < roleData.projects.length - 1) {
-      y += 2.2;
+      y += 2.4;
     }
   });
 
-  y += 3.6;
+  y += cfg.secGap;
 
   // ==========================================
   // 5. EDUCATION
@@ -203,7 +216,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.setFontSize(8.4);
     doc.setTextColor(...black);
     doc.text(edu.score, rightMargin, y, { align: 'right' });
-    y += 3.6;
+    y += 3.8;
 
     // Subtitle / Board / Year
     doc.setFont('helvetica', 'normal');
@@ -212,7 +225,7 @@ export const generateResumePDF = (roleKey = 'backend') => {
     doc.text(edu.degree, leftMargin, y);
 
     if (eIdx < educationData.length - 1) {
-      y += 3.8;
+      y += 4.0;
     }
   });
 
