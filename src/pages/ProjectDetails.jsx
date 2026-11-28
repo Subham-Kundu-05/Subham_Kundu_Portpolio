@@ -146,7 +146,7 @@ const ProjectDetails = () => {
             <Typography
               variant="h2"
               sx={{
-                fontSize: { xs: '2.25rem', sm: '2.8rem', md: '3.25rem' },
+                fontSize: { xs: '1.85rem', sm: '2.5rem', md: '3.25rem' },
                 fontWeight: 800,
                 color: 'text.primary',
                 mb: 1.5,
@@ -191,8 +191,8 @@ const ProjectDetails = () => {
                 borderColor: 'divider',
               }}
             >
-              <Grid container spacing={3}>
-                <Grid item xs={6} sm={3}>
+              <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     MY ROLE
                   </Typography>
@@ -201,7 +201,7 @@ const ProjectDetails = () => {
                   </Typography>
                 </Grid>
 
-                <Grid item xs={6} sm={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     ORGANIZATION
                   </Typography>
@@ -210,7 +210,7 @@ const ProjectDetails = () => {
                   </Typography>
                 </Grid>
 
-                <Grid item xs={6} sm={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     CORE STACK
                   </Typography>
@@ -219,7 +219,7 @@ const ProjectDetails = () => {
                   </Typography>
                 </Grid>
 
-                <Grid item xs={6} sm={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     SOURCE & ACCESS
                   </Typography>

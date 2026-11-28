@@ -30,9 +30,9 @@ const FeaturedProjects = () => {
         />
 
         {/* Featured Projects: 3 Major Systems */}
-        <Grid container spacing={4} sx={{ mb: 8 }}>
+        <Grid container spacing={{ xs: 2.5, sm: 3, md: 4 }} sx={{ mb: 8 }}>
           {featuredProjects.map((project, index) => (
-            <Grid item xs={12} md={4} key={project.id}>
+            <Grid item xs={12} sm={6} md={4} key={project.id}>
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}

@@ -154,14 +154,14 @@ const Research = () => {
             </Box>
 
             {/* Action link */}
-            <Box sx={{ pt: 2, borderTop: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'flex-end' }}>
+            <Box sx={{ pt: 2, borderTop: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: { xs: 'stretch', sm: 'flex-end' } }}>
               <Button
                 variant="outlined"
                 color="secondary"
                 size="small"
                 onClick={() => navigate('/projects/eeg-research')}
                 endIcon={<ArrowRight size={16} />}
-                sx={{ borderRadius: '10px', fontWeight: 600 }}
+                sx={{ borderRadius: '10px', fontWeight: 600, width: { xs: '100%', sm: 'auto' } }}
               >
                 View Full EEG Research Case Study
               </Button>

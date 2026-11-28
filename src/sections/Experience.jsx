@@ -93,16 +93,16 @@ const Experience = () => {
                     </Typography>
                   </Box>
 
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, color: 'text.secondary' }}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 1, sm: 2 }, color: 'text.secondary' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                      <Calendar size={16} />
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                      <Calendar size={15} />
+                      <Typography variant="body2" sx={{ fontWeight: 500, fontSize: { xs: '0.82rem', sm: '0.875rem' } }}>
                         {exp.period}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                      <MapPin size={16} />
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                      <MapPin size={15} />
+                      <Typography variant="body2" sx={{ fontWeight: 500, fontSize: { xs: '0.82rem', sm: '0.875rem' } }}>
                         {exp.location}
                       </Typography>
                     </Box>
@@ -178,7 +178,7 @@ const Experience = () => {
                         size="small"
                         onClick={() => navigate('/projects/carebridge')}
                         endIcon={<ArrowRight size={15} />}
-                        sx={{ borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, mt: 1 }}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, mt: 1, width: { xs: '100%', sm: 'auto' } }}
                       >
                         Explore CareBridge Case Study
                       </Button>

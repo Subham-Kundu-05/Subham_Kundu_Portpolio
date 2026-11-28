@@ -171,7 +171,7 @@ const About = () => {
             const Icon = iconMap[area.icon] || Layers;
 
             return (
-              <Grid item xs={12} sm={6} md={2.4} key={area.title}>
+              <Grid item xs={12} sm={6} md={4} lg={2.4} key={area.title}>
                 <Card
                   component={motion.div}
                   initial={{ opacity: 0, y: 15 }}

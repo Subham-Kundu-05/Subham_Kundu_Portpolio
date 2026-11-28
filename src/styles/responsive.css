@@ -1,10 +1,63 @@
-/* Mobile & Responsive Utilities */
-@media (max-width: 900px) {
-  .hide-on-tablet {
-    display: none !important;
+/* Comprehensive Responsive Design System */
+
+/* Global Fluid Media Constraints */
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Text Wrapping & Overflow Prevention */
+p, span, h1, h2, h3, h4, h5, h6, a, button, input, textarea, code, pre {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Grid & Layout Overrides */
+.grid-bento {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .grid-bento {
+    gap: 20px;
   }
 }
 
+@media (min-width: 900px) {
+  .grid-bento {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+/* Touch Device Target Sizing */
+@media (hover: none) and (pointer: coarse) {
+  button, .MuiButton-root, .MuiIconButton-root, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Small Mobile Screen (< 375px like iPhone SE, Galaxy Fold) */
+@media (max-width: 375px) {
+  .container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .text-responsive-heading {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .MuiButton-root {
+    padding: 8px 14px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Standard Mobile Breakpoint (<= 600px) */
 @media (max-width: 600px) {
   .hide-on-mobile {
     display: none !important;
@@ -14,15 +67,35 @@
     font-size: 2rem !important;
     line-height: 1.25 !important;
   }
+
+  /* Prevent horizontal scrollbars on mobile viewports */
+  .MuiContainer-root {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
 }
 
-.grid-bento {
-  display: grid;
-  gap: 20px;
+/* Tablet Breakpoint (601px - 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .hide-on-tablet {
+    display: none !important;
+  }
+
+  .text-responsive-heading {
+    font-size: 2.4rem !important;
+  }
 }
 
-@media (min-width: 900px) {
-  .grid-bento {
-    grid-template-columns: repeat(12, 1fr);
+/* Laptop & Desktop Breakpoint (901px - 1200px) */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hide-on-laptop {
+    display: none !important;
+  }
+}
+
+/* Large Widescreen Breakpoint (> 1400px) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px !important;
   }
 }

@@ -70,8 +70,8 @@ const Lightbox = ({ open, onClose, items = [], currentIndex = 0, onNavigate }) =
       {/* Main Image / Graphic Container */}
       <Box
         sx={{
-          minHeight: { xs: 240, sm: 380, md: 460 },
-          maxHeight: '65vh',
+          minHeight: { xs: 200, sm: 340, md: 460 },
+          maxHeight: { xs: '55vh', sm: '65vh' },
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -81,7 +81,7 @@ const Lightbox = ({ open, onClose, items = [], currentIndex = 0, onNavigate }) =
           border: '1px solid rgba(255, 255, 255, 0.08)',
           position: 'relative',
           overflow: 'hidden',
-          p: 3,
+          p: { xs: 1.5, sm: 2.5, md: 3 },
         }}
       >
         {currentItem.image ? (

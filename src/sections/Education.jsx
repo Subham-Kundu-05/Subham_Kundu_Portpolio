@@ -61,11 +61,11 @@ const Education = () => {
                       borderColor: 'divider',
                     }}
                   >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: { xs: 1.5, sm: 2 }, minWidth: 0, flex: 1 }}>
                       <Box
                         sx={{
-                          width: 48,
-                          height: 48,
+                          width: { xs: 40, sm: 48 },
+                          height: { xs: 40, sm: 48 },
                           borderRadius: '12px',
                           backgroundColor: (theme) =>
                             theme.palette.mode === 'dark'
@@ -76,24 +76,25 @@ const Education = () => {
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
+                          mt: 0.3,
                         }}
                       >
-                        <GraduationCap size={26} />
+                        <GraduationCap size={22} />
                       </Box>
-                      <Box>
-                        <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                      <Box sx={{ minWidth: 0, flex: 1 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: { xs: '0.98rem', sm: '1.15rem' }, wordBreak: 'break-word' }}>
                           {edu.degree} — {edu.department}
                         </Typography>
-                        <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>
+                        <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600, fontSize: { xs: '0.82rem', sm: '0.875rem' } }}>
                           {edu.institution}
                         </Typography>
                       </Box>
                     </Box>
 
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, color: 'text.secondary', flexWrap: 'wrap' }}>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                        <Calendar size={16} />
-                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'text.secondary', flexWrap: 'wrap' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6 }}>
+                        <Calendar size={15} />
+                        <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '0.8rem' }}>
                           {edu.period}
                         </Typography>
                       </Box>

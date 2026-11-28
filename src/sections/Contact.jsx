@@ -155,14 +155,14 @@ const Contact = () => {
                     </Box>
                   </Box>
 
-                  <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                  <Box sx={{ display: 'flex', gap: 1, mt: 2, flexWrap: 'wrap' }}>
                     <Button
                       component="a"
                       href={`mailto:${personalData.email}`}
                       variant="contained"
                       size="small"
                       startIcon={<Mail size={15} />}
-                      sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                      sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6, flex: { xs: '1 1 120px', sm: 'initial' } }}
                     >
                       Send Email
                     </Button>
@@ -172,7 +172,7 @@ const Contact = () => {
                       size="small"
                       onClick={handleCopyEmail}
                       startIcon={copiedEmail ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                      sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                      sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6, flex: { xs: '1 1 120px', sm: 'initial' } }}
                     >
                       {copiedEmail ? 'Copied!' : 'Copy Address'}
                     </Button>
@@ -219,7 +219,7 @@ const Contact = () => {
                       </Box>
                     </Box>
 
-                    <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                    <Box sx={{ display: 'flex', gap: 1, mt: 2, flexWrap: 'wrap' }}>
                       <Button
                         component="a"
                         href={`tel:${personalData.phoneRaw || personalData.phone}`}
@@ -227,7 +227,7 @@ const Contact = () => {
                         color="success"
                         size="small"
                         startIcon={<Phone size={15} />}
-                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6, flex: { xs: '1 1 120px', sm: 'initial' } }}
                       >
                         Call Now
                       </Button>
@@ -237,7 +237,7 @@ const Contact = () => {
                         size="small"
                         onClick={handleCopyPhone}
                         startIcon={copiedPhone ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6 }}
+                        sx={{ borderRadius: '8px', fontSize: '0.8rem', py: 0.6, flex: { xs: '1 1 120px', sm: 'initial' } }}
                       >
                         {copiedPhone ? 'Copied!' : 'Copy Number'}
                       </Button>
@@ -444,6 +444,7 @@ const Contact = () => {
                           fontWeight: 700,
                           px: 3.5,
                           py: 1.2,
+                          width: { xs: '100%', sm: 'auto' },
                         }}
                       >
                         {submitting ? 'Preparing...' : 'Send Message'}

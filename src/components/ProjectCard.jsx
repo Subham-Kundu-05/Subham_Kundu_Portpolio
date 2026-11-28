@@ -148,8 +148,10 @@ const ProjectCard = ({ project, featured = false }) => {
             borderTop: '1px solid',
             borderColor: 'divider',
             display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
             justifyContent: 'space-between',
-            alignItems: 'center',
+            alignItems: { xs: 'stretch', sm: 'center' },
+            gap: 1.5,
           }}
         >
           <Button
@@ -164,12 +166,13 @@ const ProjectCard = ({ project, featured = false }) => {
               fontSize: '0.82rem',
               px: 2,
               py: 0.8,
+              width: { xs: '100%', sm: 'auto' },
             }}
           >
             Case Study & Architecture
           </Button>
 
-          <Box sx={{ display: 'flex', gap: 0.8 }}>
+          <Box sx={{ display: 'flex', gap: 0.8, justifyContent: { xs: 'flex-end', sm: 'flex-start' } }}>
             {project.github && (
               <Tooltip title="View Source on GitHub" arrow>
                 <IconButton

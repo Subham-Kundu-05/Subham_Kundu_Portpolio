@@ -55,7 +55,7 @@ const SectionHeading = ({
         variant="h3"
         component="h2"
         sx={{
-          fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' },
+          fontSize: { xs: '1.5rem', sm: '2rem', md: '2.5rem' },
           fontWeight: 800,
           color: 'text.primary',
           lineHeight: 1.2,

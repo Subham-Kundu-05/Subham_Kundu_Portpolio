@@ -85,7 +85,7 @@ const Hero = () => {
               <Typography
                 variant="h1"
                 sx={{
-                  fontSize: { xs: '2.5rem', sm: '3.25rem', md: '3.75rem' },
+                  fontSize: { xs: '2rem', sm: '2.8rem', md: '3.5rem', lg: '3.75rem' },
                   fontWeight: 800,
                   lineHeight: 1.15,
                   letterSpacing: '-0.03em',
@@ -115,7 +115,7 @@ const Hero = () => {
                 variant="h4"
                 component="h2"
                 sx={{
-                  fontSize: { xs: '1.25rem', sm: '1.5rem', md: '1.65rem' },
+                  fontSize: { xs: '1.05rem', sm: '1.35rem', md: '1.65rem' },
                   fontWeight: 600,
                   color: 'text.secondary',
                   mb: 2.5,
@@ -163,9 +163,9 @@ const Hero = () => {
               <Box
                 sx={{
                   display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: 2,
+                  flexDirection: { xs: 'column', sm: 'row' },
+                  alignItems: { xs: 'stretch', sm: 'center' },
+                  gap: 1.5,
                   mb: 4,
                 }}
               >
@@ -178,8 +178,9 @@ const Hero = () => {
                   sx={{
                     borderRadius: '12px',
                     fontWeight: 700,
-                    px: 3,
+                    px: { xs: 2.5, sm: 3 },
                     py: 1.3,
+                    width: { xs: '100%', sm: 'auto' },
                   }}
                 >
                   View Featured Projects
@@ -196,8 +197,9 @@ const Hero = () => {
                   sx={{
                     borderRadius: '12px',
                     fontWeight: 600,
-                    px: 3,
+                    px: { xs: 2.5, sm: 3 },
                     py: 1.3,
+                    width: { xs: '100%', sm: 'auto' },
                     borderColor: 'divider',
                     color: 'text.primary',
                     '&:hover': {
@@ -287,9 +289,9 @@ const Hero = () => {
                 {/* Code Body */}
                 <Box
                   sx={{
-                    p: 3,
+                    p: { xs: 2, sm: 3 },
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.85rem',
+                    fontSize: { xs: '0.75rem', sm: '0.85rem' },
                     lineHeight: 1.8,
                   }}
                 >

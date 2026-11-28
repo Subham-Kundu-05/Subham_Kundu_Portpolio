@@ -79,9 +79,10 @@ const Navbar = () => {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.5,
+                gap: { xs: 1, sm: 1.5 },
                 cursor: 'pointer',
                 userSelect: 'none',
+                minWidth: 0,
               }}
             >
               <Avatar
@@ -95,25 +96,30 @@ const Navbar = () => {
                   },
                 }}
                 sx={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '12px',
+                  width: { xs: 36, sm: 44 },
+                  height: { xs: 36, sm: 44 },
+                  borderRadius: { xs: '9px', sm: '12px' },
                   border: '2px solid',
                   borderColor: 'primary.main',
                   boxShadow: '0 4px 14px rgba(59, 130, 246, 0.35)',
                   overflow: 'hidden',
+                  flexShrink: 0,
                 }}
               >
                 SK
               </Avatar>
-              <Box>
+              <Box sx={{ minWidth: 0 }}>
                 <Typography
                   variant="subtitle1"
                   sx={{
                     fontWeight: 700,
                     lineHeight: 1.2,
                     color: 'text.primary',
-                    fontSize: '1.05rem',
+                    fontSize: { xs: '0.9rem', sm: '1.05rem' },
+                    maxWidth: { xs: 150, sm: 220, md: 'none' },
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {personalData.name}
@@ -125,6 +131,7 @@ const Navbar = () => {
                     fontSize: '0.72rem',
                     letterSpacing: '0.03em',
                     display: { xs: 'none', sm: 'block' },
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Full-Stack Engineer
